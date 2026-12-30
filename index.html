@@ -65,6 +65,19 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 #manual ul{margin:6px 0 6px 20px}
 #manual a{word-break:break-all}
 
+
+#alert-overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(10,30,55,.55);align-items:center;justify-content:center;padding:16px}
+#alert-overlay.show{display:flex}
+#alert-box{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:85dvh;overflow-y:auto;padding:20px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35);position:relative}
+#alert-box h2{margin:0 40px 4px 0;color:#b71c1c;font-size:19px}
+#alert-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#f0e2e2;color:#8f1d1d;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+#alert-note{font-size:13px;color:#5b7a99;line-height:1.6;margin-bottom:10px}
+.alert-item{display:block;border:2px solid #f3c1c1;background:#fff7f7;border-radius:14px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit}
+.alert-item.resolved{border-color:#bfe3c8;background:#f4fbf5}
+.alert-title{font-size:16px;font-weight:700;line-height:1.45}
+.alert-meta{font-size:13px;color:#7a4a4a;margin-top:5px}
+.alert-x{display:block;text-align:center;padding:14px;font-size:16px;font-weight:700;border-radius:14px;background:#111;color:#fff;text-decoration:none;margin-top:4px}
+
 @media (orientation:landscape) and (min-width:900px) and (min-height:600px){
   html,body{height:100%}
   body{display:flex;flex-direction:column;height:100dvh;padding-bottom:0;overflow:hidden}
@@ -110,9 +123,10 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
       <li>おひろめ：<a href="https://9db.jp/pokemongo/data/17302">https://9db.jp/pokemongo/data/17302</a></li>
       <li>平日アワー：<a href="https://9db.jp/pokemongo/data/17303">https://9db.jp/pokemongo/data/17303</a></li>
     </ul>
+    <p><b>不具合ポップアップ</b>：不具合・障害・補填などの速報が出ている時は、起動時にポップアップでお知らせします。✕か背景タップで閉じられ、同じ速報は次回から出ません（新しい速報が出たらまた出ます）。公式サポートX（@EXPSupportJP）は直接読み取れないため、みんポケと公式ニュースの見出しから検出しています。そのため実際の発生から最大で2時間ほど遅れることがあります。最新状況はポップアップ内のリンクから公式サポートXで確認してください。</p>
     <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
     <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
-    <p id="version">v12-30d</p>
+    <p id="version">v12-30e</p>
   </div>
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
@@ -139,6 +153,16 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   </section>
   </div>
 </main>
+
+<div id="alert-overlay" role="dialog" aria-modal="true" aria-labelledby="alert-heading">
+  <div id="alert-box">
+    <button id="alert-close" aria-label="閉じる">✕</button>
+    <h2 id="alert-heading">⚠ 不具合・トラブル情報</h2>
+    <p id="alert-note">みんポケ・公式で不具合系の速報が出ています。詳細は元記事と公式サポートXで確認してください。</p>
+    <div id="alert-items"></div>
+    <a class="alert-x" href="https://x.com/EXPSupportJP" target="_blank" rel="noopener">公式サポートX（@EXPSupportJP）を開く</a>
+  </div>
+</div>
 <script>
 'use strict';
 var JST_OFFSET = 9 * 3600e3;
@@ -280,6 +304,37 @@ function moveMonth(diff) {
   calState.year = d.getUTCFullYear(); calState.month = d.getUTCMonth() + 1;
   renderCalendar();
 }
+
+var ALERT_CLOSED_KEY = 'pogo-alert-closed-id';
+function alertClosedId() {
+  try { return localStorage.getItem(ALERT_CLOSED_KEY); } catch (e) { return null; }
+}
+function closeAlert() {
+  var ov = document.getElementById('alert-overlay');
+  var id = ov.getAttribute('data-alert-id');
+  if (id) { try { localStorage.setItem(ALERT_CLOSED_KEY, id); } catch (e) {} }
+  ov.classList.remove('show');
+  ov.style.display = 'none';
+}
+function showAlert(alert) {
+  if (!alert || !alert.id || !alert.items || !alert.items.length) return;
+  if (alertClosedId() === alert.id) return;
+  var ov = document.getElementById('alert-overlay');
+  ov.setAttribute('data-alert-id', alert.id);
+  document.getElementById('alert-items').innerHTML = alert.items.map(function (a) {
+    var at = a.at ? fmtDT(Date.parse(a.at)) : '';
+    return '<a class="alert-item' + (a.resolved ? ' resolved' : '') + '" href="' + esc(a.url) + '" target="_blank" rel="noopener">'
+      + '<div class="alert-title">' + (a.resolved ? '✅ ' : '⚠ ') + esc(a.title) + '</div>'
+      + '<div class="alert-meta">' + esc(a.source) + (at ? '／' + at : '') + (a.resolved ? '／解消・復旧の報' : '') + '</div></a>';
+  }).join('');
+  ov.style.display = 'flex';
+  ov.classList.add('show');
+}
+document.getElementById('alert-close').addEventListener('click', closeAlert);
+document.getElementById('alert-overlay').addEventListener('click', function (ev) {
+  if (ev.target === this) closeAlert();
+});
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAlert(); });
 function render(data) {
   var now = Date.now();
   var today0 = jstDayStart(now), tomorrow0 = today0 + 86400e3;
@@ -344,6 +399,7 @@ function render(data) {
     document.getElementById('updated').textContent += '／カレンダー取得一部失敗（' + (calStatus.okSources || 0) + '/5種類、前回分・抽出分で表示）';
   }
   renderCalendar();
+  showAlert(data.alert);
 }
 var currentTab = 'today';
 var tabletMQ = window.matchMedia('(orientation: landscape) and (min-width: 900px) and (min-height: 600px)');

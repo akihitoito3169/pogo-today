@@ -4,7 +4,7 @@
 // 取得失敗したソースは前回データを残し、status に記録する。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = existsSync(join(SCRIPT_DIR, 'data.json')) ? SCRIPT_DIR : join(SCRIPT_DIR, '..');
@@ -401,6 +401,40 @@ async function fetchCalendar(prevCalendar, ref) {
   };
 }
 
+// 不具合・トラブル速報の検出。
+// 公式サポートX（@EXPSupportJP）は直接取得できない（API有料・スクレイピング不安定）ため、
+// みんポケRSSと公式ニュースの見出しから不具合系キーワードを含む記事を検出する。
+// 直近48時間以内のものだけを alert にまとめ、古いものは出さない。
+const ALERT_KEYWORDS = /不具合|障害|補填|使えない|使用できない|ログインできない|接続できない|一時的に|確認中|解消|復旧/;
+const ALERT_EXCLUDE = /不具合なし|障害なし|問題なし/;
+export function buildAlert(items, prevAlert, nowMs = Date.now()) {
+  const limit = nowMs - 48 * 3600e3;
+  const prevById = new Map(((prevAlert && prevAlert.items) || []).map((a) => [a.id, a]));
+  const found = [];
+  for (const i of items || []) {
+    if (!i || !i.title || i.id.includes('-sub-') || i.id.startsWith('weekly-')) continue;
+    if (!ALERT_KEYWORDS.test(i.title) || ALERT_EXCLUDE.test(i.title)) continue;
+    // みんポケは公開日時、公式は公開日時が無いため前回検出時刻を引き継ぐ（初回は今）
+    const prevItem = prevById.get(i.id);
+    const at = i.publishedAt ? Date.parse(i.publishedAt)
+      : (prevItem && prevItem.at ? Date.parse(prevItem.at) : nowMs);
+    if (!Number.isFinite(at) || at < limit || at > nowMs + 3600e3) continue;
+    found.push({
+      id: i.id, title: i.title, url: i.url, source: i.source,
+      at: new Date(at).toISOString(),
+      resolved: /解消|復旧|正常化/.test(i.title) && !/未解消|解消して(い)?ない/.test(i.title),
+    });
+  }
+  if (!found.length) return null;
+  found.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  const top = found.slice(0, 5);
+  return {
+    id: top.map((a) => a.id).join('+'),
+    detectedAt: new Date(nowMs).toISOString(),
+    items: top,
+  };
+}
+
 async function main() {
   const ref = jstNow();
   let prev = { items: [] };
@@ -472,12 +506,17 @@ async function main() {
   const cal = await fetchCalendar(prev.calendar || [], ref);
   status['みんポケカレンダー'] = cal.status;
 
+  const alert = buildAlert(items, prev.alert || null);
+  status['不具合速報'] = { ok: true, count: alert ? alert.items.length : 0 };
+  if (alert) console.log('不具合速報:', alert.items.map((a) => a.title).join(' / '));
+
   const data = {
     generatedAt: new Date().toISOString(),
     generatedAtJST: new Date(Date.now() + JST).toISOString().replace('Z', '+09:00'),
-    status, items, calendar: cal.calendar,
+    status, items, calendar: cal.calendar, alert,
   };
   writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
   console.log('data.json 書き出し:', items.length, '件 / カレンダー', cal.calendar.length, '件');
 }
-main();
+// 直接実行された時だけ取得を走らせる（テストからimportできるように）
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
