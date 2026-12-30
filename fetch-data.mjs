@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
+const ROOT = existsSync(join(SCRIPT_DIR, 'data.json')) ? SCRIPT_DIR : join(SCRIPT_DIR, '..');
 const OUT = join(ROOT, 'data.json');
 const UA = 'pogo-today-info/1.0 (personal LINE group info page; links back to sources)';
 
