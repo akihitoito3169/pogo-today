@@ -1,14 +1,46 @@
 {
-  "generatedAt": "2026-12-30T04:18:03.174Z",
-  "generatedAtJST": "2026-12-30T13:18:03.174+09:00",
+  "generatedAt": "2026-12-30T06:04:51.169Z",
+  "generatedAtJST": "2026-12-30T15:04:51.169+09:00",
   "status": {
     "みんポケ": {
       "ok": true,
-      "count": 27
+      "count": 28
     },
     "公式": {
       "ok": true,
       "count": 22
+    },
+    "みんポケカレンダー": {
+      "ok": false,
+      "count": 64,
+      "okSources": 4,
+      "details": {
+        "イベント": {
+          "ok": true,
+          "count": 26
+        },
+        "おひろめ": {
+          "ok": false,
+          "error": "iCal形式ではありません（bot確認ページの可能性）",
+          "keptPrevious": 0
+        },
+        "平日アワー": {
+          "ok": true,
+          "count": 17
+        },
+        "レイド": {
+          "ok": true,
+          "count": 10
+        },
+        "GBL": {
+          "ok": true,
+          "count": 11
+        }
+      }
+    },
+    "不具合速報": {
+      "ok": true,
+      "count": 0
     }
   },
   "items": [
@@ -592,6 +624,23 @@
       "categories": []
     },
     {
+      "id": "minpoke-69172",
+      "title": "【GBL】年末年始は3リーグ全部メガ版でほしのすな4倍！ナギの衣装はランク20まで、シーズンは3/2まで…「やることがジム置きとGBLくらいしかなくてありがたい」",
+      "url": "https://minpoke.net/69172/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-30T06:00:00.000Z",
+      "start": "2027-03-02T00:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "bonus",
+        "deadline"
+      ],
+      "categories": [
+        "GOバトルリーグ",
+        "ほしのすな"
+      ]
+    },
+    {
       "id": "official-gone-fishing-2027-sub-0",
       "title": "リワード受け取り期限",
       "url": "https://pokemongo.com/ja/news/gone-fishing-2027",
@@ -682,5 +731,712 @@
       ],
       "categories": []
     }
-  ]
+  ],
+  "calendar": [
+    {
+      "id": "ical-event-26791",
+      "title": "Duolingoコラボ",
+      "url": "https://9db.jp/pokemongo/data/26791",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2026-11-17T10:00:00+09:00",
+      "end": "2026-12-29T23:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26814",
+      "title": "シーズン25：うたた寝の途",
+      "url": "https://9db.jp/pokemongo/data/26814",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2026-12-01T10:00:00+09:00",
+      "end": "2027-03-01T10:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26865",
+      "title": "GOパス：12月(2026)",
+      "url": "https://9db.jp/pokemongo/data/26865",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2026-12-01T10:00:00+09:00",
+      "end": "2027-01-05T10:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26819",
+      "title": "ハイパーメガ/ホリデーSL",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2026-12-16T06:00:00+09:00",
+      "end": "2026-12-23T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26853",
+      "title": "ウィンターイベント2026",
+      "url": "https://9db.jp/pokemongo/data/26853",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2026-12-22T10:00:00+09:00",
+      "end": "2026-12-28T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26833",
+      "title": "ルギア / 伝説",
+      "url": "https://9db.jp/pokemongo/data/26833",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2026-12-23T05:00:00+09:00",
+      "end": "2026-12-29T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26838",
+      "title": "メガオニゴーリ / メガ",
+      "url": "https://9db.jp/pokemongo/data/26838",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2026-12-23T05:00:00+09:00",
+      "end": "2026-12-29T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26820",
+      "title": "マスターメガ/ホリデーSL",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2026-12-23T06:00:00+09:00",
+      "end": "2026-12-30T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26844",
+      "title": "ルギア / レイドアワー",
+      "url": "https://9db.jp/pokemongo/data/26844",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2026-12-23T18:00:00+09:00",
+      "end": "2026-12-23T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26849",
+      "title": "デリバード（捕獲時XP2倍） / スポットライトアワー",
+      "url": "https://9db.jp/pokemongo/data/26849",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2026-12-24T18:00:00+09:00",
+      "end": "2026-12-24T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26744",
+      "title": "リーシャンふかの日",
+      "url": "https://9db.jp/pokemongo/data/26744",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2026-12-26T11:00:00+09:00",
+      "end": "2026-12-26T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26859",
+      "title": "コイキング / マックスマンデー",
+      "url": "https://9db.jp/pokemongo/data/26859",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2026-12-28T06:00:00+09:00",
+      "end": "2026-12-28T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26854",
+      "title": "お正月2027",
+      "url": "https://9db.jp/pokemongo/data/26854",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2026-12-29T10:00:00+09:00",
+      "end": "2027-01-04T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26834",
+      "title": "トルネロス(れいじゅう)・ボルトロス(れいじゅう)・ランドロス(れいじゅう) / 伝説",
+      "url": "https://9db.jp/pokemongo/data/26834",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2026-12-30T05:00:00+09:00",
+      "end": "2027-01-05T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26839",
+      "title": "メガタイレーツ / メガ",
+      "url": "https://9db.jp/pokemongo/data/26839",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2026-12-30T05:00:00+09:00",
+      "end": "2027-01-05T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26821",
+      "title": "スーパーメガ/ハイパーメガ/マスターメガ",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2026-12-30T06:00:00+09:00",
+      "end": "2027-01-06T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26845",
+      "title": "トルネロス(れいじゅう)・ボルトロス(れいじゅう)・ランドロス(れいじゅう) / レイドアワー",
+      "url": "https://9db.jp/pokemongo/data/26845",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2026-12-30T18:00:00+09:00",
+      "end": "2026-12-30T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26850",
+      "title": "プラスル・マイナン(捕獲時アメ2倍) / スポットライトアワー",
+      "url": "https://9db.jp/pokemongo/data/26850",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2026-12-31T18:00:00+09:00",
+      "end": "2026-12-31T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26739",
+      "title": "コミュニティデイ(復刻)：キモリ",
+      "url": "https://9db.jp/pokemongo/data/26739",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-02T14:00:00+09:00",
+      "end": "2027-01-02T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26959",
+      "title": "ダンゴロ / マックスマンデー",
+      "url": "https://9db.jp/pokemongo/data/26959",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-04T06:00:00+09:00",
+      "end": "2027-01-04T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26966",
+      "title": "冬の遠足：ウォーミングアップ",
+      "url": "https://9db.jp/pokemongo/data/26966",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-05T10:00:00+09:00",
+      "end": "2027-01-11T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26982",
+      "title": "GOパス：1月(2027)",
+      "url": "https://9db.jp/pokemongo/data/26982",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-05T10:00:00+09:00",
+      "end": "2027-02-02T10:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26947",
+      "title": "メガラティオス / 伝説",
+      "url": "https://9db.jp/pokemongo/data/26947",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2027-01-06T05:00:00+09:00",
+      "end": "2027-01-12T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26822",
+      "title": "スーパーメガ/かくとうSL",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-01-06T06:00:00+09:00",
+      "end": "2027-01-13T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26951",
+      "title": "メガラティオス / レイドアワー",
+      "url": "https://9db.jp/pokemongo/data/26951",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-06T18:00:00+09:00",
+      "end": "2027-01-06T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26955",
+      "title": "ワンリキー(転送時アメ2倍) / スポットライトアワー",
+      "url": "https://9db.jp/pokemongo/data/26955",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-07T18:00:00+09:00",
+      "end": "2027-01-07T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26745",
+      "title": "スーパーメガレイドデイ：メガユキメノコ",
+      "url": "https://9db.jp/pokemongo/data/26745",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-09T14:04:00+09:00",
+      "end": "2027-01-09T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26960",
+      "title": "ヤドン / マックスマンデー",
+      "url": "https://9db.jp/pokemongo/data/26960",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-11T06:00:00+09:00",
+      "end": "2027-01-11T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26871",
+      "title": "選べるタイムチャレンジ：うたた寝の途②",
+      "url": "https://9db.jp/pokemongo/data/26871",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-12T10:00:00+09:00",
+      "end": "2027-01-18T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26948",
+      "title": "メガラティアス / 伝説",
+      "url": "https://9db.jp/pokemongo/data/26948",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2027-01-13T05:00:00+09:00",
+      "end": "2027-01-19T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26823",
+      "title": "ハイパーメガ/ジャングルSL",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-01-13T06:00:00+09:00",
+      "end": "2027-01-20T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26952",
+      "title": "メガラティアス / レイドアワー",
+      "url": "https://9db.jp/pokemongo/data/26952",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-13T18:00:00+09:00",
+      "end": "2027-01-13T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26956",
+      "title": "キノココ(捕獲時すな2倍) / スポットライトアワー",
+      "url": "https://9db.jp/pokemongo/data/26956",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-14T18:00:00+09:00",
+      "end": "2027-01-14T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26740",
+      "title": "コミュニティデイ：カルボウ",
+      "url": "https://9db.jp/pokemongo/data/26740",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-16T14:00:00+09:00",
+      "end": "2027-01-16T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26984",
+      "title": "(補填イベント)マックスバトルデイ：キョダイマックスインテレオン",
+      "url": "https://9db.jp/pokemongo/data/26984",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-17T14:00:00+09:00",
+      "end": "2027-01-17T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26961",
+      "title": "ヒドイデ / マックスマンデー",
+      "url": "https://9db.jp/pokemongo/data/26961",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-18T06:00:00+09:00",
+      "end": "2027-01-18T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26967",
+      "title": "釣りに出かけています",
+      "url": "https://9db.jp/pokemongo/data/26967",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-19T10:00:00+09:00",
+      "end": "2027-01-25T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26949",
+      "title": "ライコウ・エンテイ・スイクン / 伝説",
+      "url": "https://9db.jp/pokemongo/data/26949",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2027-01-20T05:00:00+09:00",
+      "end": "2027-01-26T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26963",
+      "title": "メガクチート / メガ",
+      "url": "https://9db.jp/pokemongo/data/26963",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2027-01-20T05:00:00+09:00",
+      "end": "2027-01-26T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26824",
+      "title": "マスターメガ/マスター",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-01-20T06:00:00+09:00",
+      "end": "2027-01-27T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26953",
+      "title": "ライコウ・エンテイ・スイクン / レイドアワー",
+      "url": "https://9db.jp/pokemongo/data/26953",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-20T18:00:00+09:00",
+      "end": "2027-01-20T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26957",
+      "title": "トサキント・テッポウオ・ケイコウオ(進化時XP2倍) / スポットライトアワー",
+      "url": "https://9db.jp/pokemongo/data/26957",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-21T18:00:00+09:00",
+      "end": "2027-01-21T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26747",
+      "title": "1月のマックスバトルデイ",
+      "url": "https://9db.jp/pokemongo/data/26747",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-23T00:00:00+09:00",
+      "end": "2027-01-23T00:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26962",
+      "title": "ナックラー / マックスマンデー",
+      "url": "https://9db.jp/pokemongo/data/26962",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-25T06:00:00+09:00",
+      "end": "2027-01-25T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26872",
+      "title": "選べるタイムチャレンジ：うたた寝の途③",
+      "url": "https://9db.jp/pokemongo/data/26872",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-26T10:00:00+09:00",
+      "end": "2027-02-01T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26950",
+      "title": "レシラム / 伝説",
+      "url": "https://9db.jp/pokemongo/data/26950",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2027-01-27T05:00:00+09:00",
+      "end": "2027-02-02T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-raid-26964",
+      "title": "メガハガネール / メガ",
+      "url": "https://9db.jp/pokemongo/data/26964",
+      "source": "みんポケ",
+      "category": "raid",
+      "categoryLabel": "レイド",
+      "start": "2027-01-27T05:00:00+09:00",
+      "end": "2027-02-02T21:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26825",
+      "title": "スーパーメガ/ハイパーメガ/マスターメガ",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-01-27T06:00:00+09:00",
+      "end": "2027-02-03T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26954",
+      "title": "レシラム / レイドアワー",
+      "url": "https://9db.jp/pokemongo/data/26954",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-27T18:00:00+09:00",
+      "end": "2027-01-27T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-hour-26958",
+      "title": "スカンプー(捕獲時XP2倍) / スポットライトアワー",
+      "url": "https://9db.jp/pokemongo/data/26958",
+      "source": "みんポケ",
+      "category": "hour",
+      "categoryLabel": "平日アワー",
+      "start": "2027-01-28T18:00:00+09:00",
+      "end": "2027-01-28T19:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26746",
+      "title": "1月のスーパーメガレイドデイ②",
+      "url": "https://9db.jp/pokemongo/data/26746",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-01-30T00:00:00+09:00",
+      "end": "2027-01-30T00:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26826",
+      "title": "スーパーメガ/マスター",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-02-03T06:00:00+09:00",
+      "end": "2027-02-10T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26741",
+      "title": "2月のコミュニティデイ(2027)",
+      "url": "https://9db.jp/pokemongo/data/26741",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-02-06T00:00:00+09:00",
+      "end": "2027-02-06T00:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26828",
+      "title": "ハイパーメガ/ラブラブSL/2027GOチャンピオンシップEUカップ",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-02-10T06:00:00+09:00",
+      "end": "2027-02-17T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26748",
+      "title": "2月のレイドデイ",
+      "url": "https://9db.jp/pokemongo/data/26748",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-02-13T00:00:00+09:00",
+      "end": "2027-02-13T00:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26873",
+      "title": "選べるタイムチャレンジ：うたた寝の途④",
+      "url": "https://9db.jp/pokemongo/data/26873",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-02-16T10:00:00+09:00",
+      "end": "2027-02-21T20:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26867",
+      "title": "マスターメガ/メガ速成SL",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-02-17T06:00:00+09:00",
+      "end": "2027-02-24T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26749",
+      "title": "GO Tour：アローラ地方 - 高雄",
+      "url": "https://9db.jp/pokemongo/data/26749",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-02-19T09:00:00+09:00",
+      "end": "2027-02-21T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26750",
+      "title": "GO Tour：アローラ地方 - Los Angeles",
+      "url": "https://9db.jp/pokemongo/data/26750",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-02-19T09:00:00+09:00",
+      "end": "2027-02-21T17:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-gbl-26829",
+      "title": "スーパーメガ/ハイパーメガ/マスターメガ/メガ速成SL",
+      "url": "https://9db.jp/pokemongo/data/26809",
+      "source": "みんポケ",
+      "category": "gbl",
+      "categoryLabel": "GBL",
+      "start": "2027-02-24T06:00:00+09:00",
+      "end": "2027-03-03T05:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26751",
+      "title": "GO Tour：アローラ地方 - グローバル",
+      "url": "https://9db.jp/pokemongo/data/26751",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-02-27T10:00:00+09:00",
+      "end": "2027-02-28T18:00:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26523",
+      "title": "メテノシャワー：みずがめ座エータ流星群",
+      "url": "https://9db.jp/pokemongo/data/26523",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-05-03T17:00:00+09:00",
+      "end": "2027-05-08T23:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26524",
+      "title": "メテノシャワー：みずがめ座デルタ南流星群",
+      "url": "https://9db.jp/pokemongo/data/26524",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-07-28T17:00:00+09:00",
+      "end": "2027-08-02T23:59:00+09:00",
+      "allDay": false
+    },
+    {
+      "id": "ical-event-26525",
+      "title": "メテノシャワー：ペルセウス座流星群",
+      "url": "https://9db.jp/pokemongo/data/26525",
+      "source": "みんポケ",
+      "category": "event",
+      "categoryLabel": "イベント",
+      "start": "2027-08-10T17:00:00+09:00",
+      "end": "2027-08-15T23:59:00+09:00",
+      "allDay": false
+    }
+  ],
+  "alert": null
 }
