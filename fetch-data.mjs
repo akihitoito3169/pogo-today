@@ -310,9 +310,10 @@ function weeklyItems(ref, items) {
 
 // みんポケ（9db.jp）のiCalカレンダー。タイトル・日付・時刻・リンクだけを正規化する。
 // Cloudflareのbot確認で取得できない場合があるため、失敗した種類は前回分を保持する。
+// おひろめ（data/17302）はbot確認で失敗し続けて失敗表示が出るため、2026-12-31に取得対象から外した。
+// おひろめ情報はみんポケ記事側で拾える分だけ表示する。
 const ICAL_SOURCES = [
   { category: 'event', label: 'イベント', url: 'https://9db.jp/pokemongo/data/17299' },
-  { category: 'showcase', label: 'おひろめ', url: 'https://9db.jp/pokemongo/data/17302' },
   { category: 'hour', label: '平日アワー', url: 'https://9db.jp/pokemongo/data/17303' },
   { category: 'raid', label: 'レイド', url: 'https://9db.jp/pokemongo/data/17300' },
   { category: 'gbl', label: 'GBL', url: 'https://9db.jp/pokemongo/data/17301' },

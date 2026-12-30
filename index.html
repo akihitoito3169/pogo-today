@@ -147,7 +147,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-30k</p>
+  <p id="version">バージョン v12-31a</p>
 </footer>
   </div>
   <div id="col-right">
@@ -164,7 +164,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
     <div id="cal-note"></div>
     <div id="cal-day"></div>
     <h2>みんポケ公式カレンダー（Google）</h2>
-    <p id="gcal-note" style="font-size:13px;color:#5b7a99;line-height:1.6">イベント・レイド・GBL・おひろめ・平日アワーの5種類をまとめて表示します。表示されない時は下のボタンから開いてください。</p>
+    <p id="gcal-note" style="font-size:13px;color:#5b7a99;line-height:1.6">イベント・レイド・GBL・平日アワーの4種類をまとめて表示します。おひろめは記事で拾えた分だけ表示します。表示されない時は下のボタンから開いてください。</p>
     <a class="gcal-btn" href="https://calendar.google.com/calendar/embed?ctz=Asia%2FTokyo&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;src=2nclt7v3s4f5vh7t3qeh6tdb5c0l2k0i%40import.calendar.google.com&amp;color=%231b6ac9&amp;src=pn7vkqgmh71htihhidafr15en21fsah2%40import.calendar.google.com&amp;color=%237b4bc4&amp;src=lpimkt9g0mp55davromjm4qll981la18%40import.calendar.google.com&amp;color=%23d14d8f&amp;src=ok08qsl95ahrhgnh6pf68m3ufmjbv01h%40import.calendar.google.com&amp;color=%232e9e57&amp;src=e62882kg7nhsim13ouclhru0quvp6m38%40import.calendar.google.com&amp;color=%23e07b00" target="_blank" rel="noopener">Googleカレンダーを開く</a>
     <iframe id="gcal-frame" title="みんポケ ポケモンGOカレンダー" src="https://calendar.google.com/calendar/embed?ctz=Asia%2FTokyo&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;src=2nclt7v3s4f5vh7t3qeh6tdb5c0l2k0i%40import.calendar.google.com&amp;color=%231b6ac9&amp;src=pn7vkqgmh71htihhidafr15en21fsah2%40import.calendar.google.com&amp;color=%237b4bc4&amp;src=lpimkt9g0mp55davromjm4qll981la18%40import.calendar.google.com&amp;color=%23d14d8f&amp;src=ok08qsl95ahrhgnh6pf68m3ufmjbv01h%40import.calendar.google.com&amp;color=%232e9e57&amp;src=e62882kg7nhsim13ouclhru0quvp6m38%40import.calendar.google.com&amp;color=%23e07b00" loading="lazy"></iframe>
   </section>
@@ -489,7 +489,7 @@ function render(data) {
   calState.events = buildCalendarEvents(data);
   var calStatus = (data.status || {})['みんポケカレンダー'];
   if (calStatus && !calStatus.ok) {
-    document.getElementById('updated').textContent += '／カレンダー取得一部失敗（' + (calStatus.okSources || 0) + '/5種類、前回分・抽出分で表示）';
+    document.getElementById('updated').textContent += '／カレンダー取得一部失敗（' + (calStatus.okSources || 0) + '/4種類、前回分・抽出分で表示）';
   }
   renderCalendar();
   showAlert(data.alert);
