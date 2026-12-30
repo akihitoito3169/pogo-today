@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-30T13:16:41.291Z",
-  "generatedAtJST": "2026-12-30T22:16:41.291+09:00",
+  "generatedAt": "2026-12-30T18:29:29.345Z",
+  "generatedAtJST": "2026-12-31T03:29:29.345+09:00",
   "status": {
     "みんポケ": {
       "ok": true,
-      "count": 29
+      "count": 26
     },
     "公式": {
       "ok": true,
-      "count": 22
+      "count": 21
     },
     "みんポケカレンダー": {
       "ok": false,
-      "count": 64,
+      "count": 62,
       "okSources": 4,
       "details": {
         "イベント": {
@@ -26,7 +26,7 @@
         },
         "平日アワー": {
           "ok": true,
-          "count": 17
+          "count": 16
         },
         "レイド": {
           "ok": true,
@@ -34,7 +34,7 @@
         },
         "GBL": {
           "ok": true,
-          "count": 11
+          "count": 10
         }
       }
     },
@@ -312,19 +312,6 @@
       ]
     },
     {
-      "id": "official-new-years-2027-sub-1",
-      "title": "キラ確定交換の上限変更",
-      "url": "https://pokemongo.com/ja/news/new-years-2027",
-      "source": "公式",
-      "publishedAt": null,
-      "start": "2026-12-30T03:00:00+09:00",
-      "end": null,
-      "kinds": [
-        "bonus"
-      ],
-      "categories": []
-    },
-    {
       "id": "minpoke-69202",
       "title": "【GBL】ナギの衣装はランク20まで！普段やらない人でも届く？「負けてれば似たようなやる気ない人ばっかり当たる」「250戦以内にランク20になれる」",
       "url": "https://minpoke.net/69202/",
@@ -339,22 +326,6 @@
         "GOバトルリーグ",
         "ナギ",
         "着せ替え"
-      ]
-    },
-    {
-      "id": "weekly-レイドアワー-2026-12-30",
-      "title": "レイドアワー（毎週水曜・対象は公式で確認）",
-      "url": "https://pokemongo.com/ja/news/monthly-content-update-dec2026",
-      "source": "公式",
-      "publishedAt": null,
-      "start": "2026-12-30T18:00:00+09:00",
-      "end": "2026-12-30T19:00:00+09:00",
-      "kinds": [
-        "raid",
-        "timed"
-      ],
-      "categories": [
-        "毎週定番"
       ]
     },
     {
@@ -506,6 +477,22 @@
       "start": "2027-01-11T06:00:00+09:00",
       "end": "2027-01-11T21:00:00+09:00",
       "kinds": [
+        "timed"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "weekly-レイドアワー-2027-01-13",
+      "title": "レイドアワー（毎週水曜・対象は公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-13T18:00:00+09:00",
+      "end": "2027-01-13T19:00:00+09:00",
+      "kinds": [
+        "raid",
         "timed"
       ],
       "categories": [
@@ -764,17 +751,6 @@
       "allDay": false
     },
     {
-      "id": "ical-gbl-26819",
-      "title": "ハイパーメガ/ホリデーSL",
-      "url": "https://9db.jp/pokemongo/data/26809",
-      "source": "みんポケ",
-      "category": "gbl",
-      "categoryLabel": "GBL",
-      "start": "2026-12-16T06:00:00+09:00",
-      "end": "2026-12-23T05:59:00+09:00",
-      "allDay": false
-    },
-    {
       "id": "ical-event-26853",
       "title": "ウィンターイベント2026",
       "url": "https://9db.jp/pokemongo/data/26853",
@@ -816,17 +792,6 @@
       "categoryLabel": "GBL",
       "start": "2026-12-23T06:00:00+09:00",
       "end": "2026-12-30T05:59:00+09:00",
-      "allDay": false
-    },
-    {
-      "id": "ical-hour-26844",
-      "title": "ルギア / レイドアワー",
-      "url": "https://9db.jp/pokemongo/data/26844",
-      "source": "みんポケ",
-      "category": "hour",
-      "categoryLabel": "平日アワー",
-      "start": "2026-12-23T18:00:00+09:00",
-      "end": "2026-12-23T19:00:00+09:00",
       "allDay": false
     },
     {
