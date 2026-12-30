@@ -1,13 +1,21 @@
 {
-  "name": "ポケGO 今日の情報",
-  "short_name": "ポケGO今日",
+  "name": "ポケGO Today",
+  "short_name": "ポケGO Today",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#eef4fb",
-  "theme_color": "#1b6ac9",
+  "background_color": "#fff6ec",
+  "theme_color": "#d92323",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
