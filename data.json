@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T18:29:29.345Z",
-  "generatedAtJST": "2026-12-31T03:29:29.345+09:00",
+  "generatedAt": "2026-12-30T21:20:46.286Z",
+  "generatedAtJST": "2026-12-31T06:20:46.286+09:00",
   "status": {
     "みんポケ": {
       "ok": true,
@@ -11,18 +11,13 @@
       "count": 21
     },
     "みんポケカレンダー": {
-      "ok": false,
+      "ok": true,
       "count": 62,
       "okSources": 4,
       "details": {
         "イベント": {
           "ok": true,
           "count": 26
-        },
-        "おひろめ": {
-          "ok": false,
-          "error": "iCal形式ではありません（bot確認ページの可能性）",
-          "keptPrevious": 0
         },
         "平日アワー": {
           "ok": true,
