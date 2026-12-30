@@ -18,7 +18,12 @@ header h1{font-size:20px}
 nav{display:flex;position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 nav button{flex:1;padding:16px 0;font-size:18px;font-weight:700;border:0;background:#fff;color:#5b7a99;cursor:pointer}
 nav button.active{color:#1b6ac9;border-bottom:4px solid #1b6ac9}
-main{padding:14px;max-width:640px;margin:0 auto}
+main{padding:14px;max-width:640px;margin:0 auto;display:flex;flex-direction:column}
+#col-left,#col-right{display:contents}
+#view-today,#view-later,#view-calendar{order:1}
+#manual-btn{order:2}
+#manual{order:3}
+footer{order:4}
 h2{font-size:17px;margin:20px 0 8px;color:#0d4a94}
 h2:first-child{margin-top:4px}
 .card{display:block;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(20,60,110,.10)}
@@ -59,6 +64,23 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 #gcal-frame{width:100%;height:600px;border:0;border-radius:14px;background:#fff}
 #manual ul{margin:6px 0 6px 20px}
 #manual a{word-break:break-all}
+
+@media (orientation:landscape) and (min-width:900px) and (min-height:600px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;height:100dvh;padding-bottom:0;overflow:hidden}
+  header{flex:0 0 auto;display:flex;align-items:baseline;gap:20px;padding:10px 20px}
+  header h1{font-size:18px;white-space:nowrap}
+  #today-date{font-size:28px;margin-top:0;white-space:nowrap}
+  #updated{margin-top:0}
+  #warn{flex:0 0 auto}
+  nav{flex:0 0 auto;width:50%}
+  nav button{padding:11px 0;font-size:17px}
+  main{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #col-left,#col-right{display:block;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 40px;scrollbar-gutter:stable}
+  #col-left{border-right:1px solid #c9d9ea}
+  #gcal-frame{height:520px}
+  footer{max-width:none;padding:16px 0 0}
+}
 </style>
 </head>
 <body>
@@ -74,8 +96,30 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   <button id="tab-calendar">カレンダー</button>
 </nav>
 <main>
+  <div id="col-left">
   <section id="view-today"></section>
   <section id="view-later" style="display:none"></section>
+  <button id="manual-btn">取説はコチラ</button>
+  <div id="manual">
+    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップするとその日の予定一覧が出ます。タブレット横画面では左に今日／明日以降、右にカレンダーを並べて表示し、左右別々にスクロールできます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
+    <p><b>自分のGoogleカレンダーへ登録</b>：みんポケのカレンダーは、自分のGoogleカレンダーにも登録できます。パソコンのGoogleカレンダーで「他のカレンダー」の＋→「URLで追加」を開き、下のURLを1つずつ貼ってください。スマホのGoogleカレンダーアプリにも同期されます。</p>
+    <ul>
+      <li>イベント：<a href="https://9db.jp/pokemongo/data/17299">https://9db.jp/pokemongo/data/17299</a></li>
+      <li>レイド：<a href="https://9db.jp/pokemongo/data/17300">https://9db.jp/pokemongo/data/17300</a></li>
+      <li>GBL：<a href="https://9db.jp/pokemongo/data/17301">https://9db.jp/pokemongo/data/17301</a></li>
+      <li>おひろめ：<a href="https://9db.jp/pokemongo/data/17302">https://9db.jp/pokemongo/data/17302</a></li>
+      <li>平日アワー：<a href="https://9db.jp/pokemongo/data/17303">https://9db.jp/pokemongo/data/17303</a></li>
+    </ul>
+    <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
+    <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
+    <p id="version">v12-30d</p>
+  </div>
+<footer>
+  情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
+  Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
+</footer>
+  </div>
+  <div id="col-right">
   <section id="view-calendar" style="display:none">
     <div class="cal-head">
       <button id="cal-prev" aria-label="前月">‹ 前月</button>
@@ -93,26 +137,8 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
     <a class="gcal-btn" href="https://calendar.google.com/calendar/embed?ctz=Asia%2FTokyo&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;src=2nclt7v3s4f5vh7t3qeh6tdb5c0l2k0i%40import.calendar.google.com&amp;color=%231b6ac9&amp;src=pn7vkqgmh71htihhidafr15en21fsah2%40import.calendar.google.com&amp;color=%237b4bc4&amp;src=lpimkt9g0mp55davromjm4qll981la18%40import.calendar.google.com&amp;color=%23d14d8f&amp;src=ok08qsl95ahrhgnh6pf68m3ufmjbv01h%40import.calendar.google.com&amp;color=%232e9e57&amp;src=e62882kg7nhsim13ouclhru0quvp6m38%40import.calendar.google.com&amp;color=%23e07b00" target="_blank" rel="noopener">Googleカレンダーを開く</a>
     <iframe id="gcal-frame" title="みんポケ ポケモンGOカレンダー" src="https://calendar.google.com/calendar/embed?ctz=Asia%2FTokyo&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;src=2nclt7v3s4f5vh7t3qeh6tdb5c0l2k0i%40import.calendar.google.com&amp;color=%231b6ac9&amp;src=pn7vkqgmh71htihhidafr15en21fsah2%40import.calendar.google.com&amp;color=%237b4bc4&amp;src=lpimkt9g0mp55davromjm4qll981la18%40import.calendar.google.com&amp;color=%23d14d8f&amp;src=ok08qsl95ahrhgnh6pf68m3ufmjbv01h%40import.calendar.google.com&amp;color=%232e9e57&amp;src=e62882kg7nhsim13ouclhru0quvp6m38%40import.calendar.google.com&amp;color=%23e07b00" loading="lazy"></iframe>
   </section>
-  <button id="manual-btn">取説はコチラ</button>
-  <div id="manual">
-    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップするとその日の予定一覧が出ます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
-    <p><b>自分のGoogleカレンダーへ登録</b>：みんポケのカレンダーは、自分のGoogleカレンダーにも登録できます。パソコンのGoogleカレンダーで「他のカレンダー」の＋→「URLで追加」を開き、下のURLを1つずつ貼ってください。スマホのGoogleカレンダーアプリにも同期されます。</p>
-    <ul>
-      <li>イベント：<a href="https://9db.jp/pokemongo/data/17299">https://9db.jp/pokemongo/data/17299</a></li>
-      <li>レイド：<a href="https://9db.jp/pokemongo/data/17300">https://9db.jp/pokemongo/data/17300</a></li>
-      <li>GBL：<a href="https://9db.jp/pokemongo/data/17301">https://9db.jp/pokemongo/data/17301</a></li>
-      <li>おひろめ：<a href="https://9db.jp/pokemongo/data/17302">https://9db.jp/pokemongo/data/17302</a></li>
-      <li>平日アワー：<a href="https://9db.jp/pokemongo/data/17303">https://9db.jp/pokemongo/data/17303</a></li>
-    </ul>
-    <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
-    <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
-    <p id="version">v12-30c</p>
   </div>
 </main>
-<footer>
-  情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
-  Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-</footer>
 <script>
 'use strict';
 var JST_OFFSET = 9 * 3600e3;
@@ -319,15 +345,28 @@ function render(data) {
   }
   renderCalendar();
 }
-function showTab(which) {
-  document.getElementById('view-today').style.display = which === 'today' ? '' : 'none';
-  document.getElementById('view-later').style.display = which === 'later' ? '' : 'none';
-  document.getElementById('view-calendar').style.display = which === 'calendar' ? '' : 'none';
-  document.getElementById('tab-today').classList.toggle('active', which === 'today');
-  document.getElementById('tab-later').classList.toggle('active', which === 'later');
-  document.getElementById('tab-calendar').classList.toggle('active', which === 'calendar');
-  window.scrollTo(0, 0);
+var currentTab = 'today';
+var tabletMQ = window.matchMedia('(orientation: landscape) and (min-width: 900px) and (min-height: 600px)');
+function applyLayout() {
+  var tablet = tabletMQ.matches;
+  if (tablet && currentTab === 'calendar') currentTab = 'today';
+  document.getElementById('view-today').style.display = currentTab === 'today' ? '' : 'none';
+  document.getElementById('view-later').style.display = currentTab === 'later' ? '' : 'none';
+  document.getElementById('view-calendar').style.display = (tablet || currentTab === 'calendar') ? '' : 'none';
+  document.getElementById('tab-calendar').style.display = tablet ? 'none' : '';
+  document.getElementById('tab-today').classList.toggle('active', currentTab === 'today');
+  document.getElementById('tab-later').classList.toggle('active', currentTab === 'later');
+  document.getElementById('tab-calendar').classList.toggle('active', !tablet && currentTab === 'calendar');
 }
+function showTab(which) {
+  currentTab = which;
+  applyLayout();
+  if (tabletMQ.matches) document.getElementById('col-left').scrollTop = 0;
+  else window.scrollTo(0, 0);
+}
+if (tabletMQ.addEventListener) tabletMQ.addEventListener('change', applyLayout);
+else if (tabletMQ.addListener) tabletMQ.addListener(applyLayout);
+applyLayout();
 document.getElementById('tab-today').addEventListener('click', function () { showTab('today'); });
 document.getElementById('tab-later').addEventListener('click', function () { showTab('later'); });
 document.getElementById('tab-calendar').addEventListener('click', function () { showTab('calendar'); });
