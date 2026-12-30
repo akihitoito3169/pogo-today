@@ -20,7 +20,6 @@ header h1{font-size:20px;padding-right:132px}
 #today-date{font-size:34px;font-weight:800;line-height:1.2;margin-top:2px;padding-right:124px}
 #updated{font-size:13px;opacity:.92;margin-top:4px;padding-right:124px}
 #updated.stale{color:#ffe082;font-weight:800;opacity:1}
-#warn{display:none;background:#fff3cd;color:#664d03;padding:10px 16px;font-size:14px}
 nav{display:flex;position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 nav button{flex:1;padding:16px 0;font-size:18px;font-weight:700;border:0;background:#fff;color:#5b7a99;cursor:pointer}
 nav button.active{color:#1b6ac9;border-bottom:4px solid #1b6ac9}
@@ -102,7 +101,6 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   #today-date{font-size:28px;margin-top:0;white-space:nowrap;padding-right:0}
   #updated{padding-right:0}
   #updated{margin-top:0}
-  #warn{flex:0 0 auto}
   nav{flex:0 0 auto;width:50%}
   nav button{padding:11px 0;font-size:17px}
   main{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -121,7 +119,6 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   <button id="refresh-btn" type="button">データ更新</button>
 </header>
 <div id="refresh-msg" role="status"></div>
-<div id="warn"></div>
 <nav>
   <button id="tab-today" class="active">今日</button>
   <button id="tab-later">明日以降</button>
@@ -150,7 +147,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-30j</p>
+  <p id="version">バージョン v12-30k</p>
 </footer>
   </div>
   <div id="col-right">
@@ -437,14 +434,12 @@ function render(data) {
     updEl.textContent = '最終更新：' + fmtDT(gen) + '（' + remainText(now, gen) + '前）';
     updEl.classList.toggle('stale', now - gen >= 3 * 3600e3);
   }
-  var bad = Object.keys(data.status || {}).filter(function (k) { return !data.status[k].ok; });
-  var w = document.getElementById('warn');
+  // 取得失敗は上のステータス行にまとめる（カレンダー分は下で詳細を追記するため除く）
+  var bad = Object.keys(data.status || {}).filter(function (k) {
+    return k !== 'みんポケカレンダー' && !data.status[k].ok;
+  });
   if (bad.length) {
-    w.style.display = 'block';
-    w.textContent = '⚠ ' + bad.join('・') + 'の取得に失敗したため、前回の情報を表示しています。';
-  } else {
-    w.style.display = 'none';
-    w.textContent = '';
+    updEl.textContent += '／' + bad.join('・') + '取得失敗（前回分で表示）';
   }
   var items = (data.items || []).filter(function (i) { return !i.end || Date.parse(i.end) > now; });
   var S = function (i) { return i.start ? Date.parse(i.start) : null; };
