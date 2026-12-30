@@ -19,6 +19,7 @@ header{background:linear-gradient(135deg,#1b6ac9,#0d4a94);color:#fff;padding:16p
 header h1{font-size:20px;padding-right:132px}
 #today-date{font-size:34px;font-weight:800;line-height:1.2;margin-top:2px;padding-right:124px}
 #updated{font-size:13px;opacity:.92;margin-top:4px;padding-right:124px}
+#updated.stale{color:#ffe082;font-weight:800;opacity:1}
 #warn{display:none;background:#fff3cd;color:#664d03;padding:10px 16px;font-size:14px}
 nav{display:flex;position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 nav button{flex:1;padding:16px 0;font-size:18px;font-weight:700;border:0;background:#fff;color:#5b7a99;cursor:pointer}
@@ -141,15 +142,15 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
       <li>おひろめ：<a href="https://9db.jp/pokemongo/data/17302">https://9db.jp/pokemongo/data/17302</a></li>
       <li>平日アワー：<a href="https://9db.jp/pokemongo/data/17303">https://9db.jp/pokemongo/data/17303</a></li>
     </ul>
-    <p><b>不具合ポップアップ</b>：不具合・障害・補填などの速報が出ている時は、起動時にポップアップでお知らせします。✕か背景タップで閉じられ、同じ速報は次回から出ません（新しい速報が出たらまた出ます）。公式サポートX（@EXPSupportJP）は直接読み取れないため、みんポケと公式ニュースの見出しから検出しています。そのため実際の発生から最大で2時間ほど遅れることがあります。最新状況はポップアップ内のリンクから公式サポートXで確認してください。</p>
-    <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
-    <p><b>データ更新ボタン</b>：右上の「データ更新」を押すと、その場でみんポケの最新記事を取りに行って表示を更新します（無料の中継サービスrss2json経由のため、混雑時は失敗したり遅れたりすることがあります。失敗した時は理由が表示され、元の表示はそのまま残ります）。公式ニュースとみんポケカレンダーはブラウザから直接取得できないため、自動更新分のままです。自動更新が主で、このボタンは補助です。</p>
+    <p><b>不具合ポップアップ</b>：不具合・障害・補填などの速報が出ている時は、起動時にポップアップでお知らせします。✕か背景タップで閉じられ、同じ速報は次回から出ません（新しい速報が出たらまた出ます）。公式サポートX（@EXPSupportJP）は直接読み取れないため、みんポケと公式ニュースの見出しから検出しています。そのため実際の発生から遅れることがあります。最新状況はポップアップ内のリンクから公式サポートXで確認してください。</p>
+    <p><b>更新</b>：自動更新を試みますが、GitHubの都合で遅れたり飛んだりすることがあります。上の「最終更新」で鮮度を確認してください（3時間以上前の時は黄色く表示されます）。最新が欲しい時は右上の「データ更新」ボタンを押してください。</p>
+    <p><b>データ更新ボタン</b>：右上の「データ更新」を押すと、その場でみんポケの最新記事を取りに行って表示を更新します（無料の中継サービスrss2json経由のため、混雑時は失敗したり遅れたりすることがあります。失敗した時は理由が表示され、元の表示はそのまま残ります）。公式ニュースとみんポケカレンダーはブラウザから直接取得できないため、自動更新分のままです。自動更新が遅れている時は、このボタンでみんポケ分だけ先に新しくできます。</p>
     <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
   </div>
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-30i</p>
+  <p id="version">バージョン v12-30j</p>
 </footer>
   </div>
   <div id="col-right">
@@ -427,11 +428,14 @@ function render(data) {
   var p = jstParts(now);
   document.getElementById('today-date').textContent = p.m + '月' + p.d + '日（' + '日月火水木金土'[p.dow] + '）';
   var gen = Date.parse(data.generatedAt);
+  var updEl = document.getElementById('updated');
   if (data.manualUpdatedAt) {
-    document.getElementById('updated').textContent = '最終更新：今更新（' + fmtTime(Date.parse(data.manualUpdatedAt))
+    updEl.textContent = '最終更新：今更新（' + fmtTime(Date.parse(data.manualUpdatedAt))
       + '・みんポケ最新取得）／公式とカレンダーは自動更新分（' + fmtDT(gen) + '時点の生成分を土台）';
+    updEl.classList.toggle('stale', now - gen >= 3 * 3600e3);
   } else {
-    document.getElementById('updated').textContent = '最終更新：' + fmtDT(gen) + '（' + remainText(now, gen) + '前）／更新は8〜22時の2時間おき';
+    updEl.textContent = '最終更新：' + fmtDT(gen) + '（' + remainText(now, gen) + '前）';
+    updEl.classList.toggle('stale', now - gen >= 3 * 3600e3);
   }
   var bad = Object.keys(data.status || {}).filter(function (k) { return !data.status[k].ok; });
   var w = document.getElementById('warn');
