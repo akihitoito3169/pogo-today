@@ -122,7 +122,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   <section id="view-later" style="display:none"></section>
   <button id="manual-btn">取説はコチラ</button>
   <div id="manual">
-    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップすると、その日の予定がポップアップで出ます（下にも一覧が出ます）。タブレット横画面では左に今日／明日以降、右にカレンダーを並べて表示し、左右別々にスクロールできます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
+    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップすると、その日の予定がポップアップで出ます（下にも一覧が出ます）。カレンダーの日別予定は、終了までの残り時間が短い順（期限が近い順）に並び、終了済みの予定は下に表示されます。タブレット横画面では左に今日／明日以降、右にカレンダーを並べて表示し、左右別々にスクロールできます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
     <p><b>自分のGoogleカレンダーへ登録</b>：みんポケのカレンダーは、自分のGoogleカレンダーにも登録できます。パソコンのGoogleカレンダーで「他のカレンダー」の＋→「URLで追加」を開き、下のURLを1つずつ貼ってください。スマホのGoogleカレンダーアプリにも同期されます。</p>
     <ul>
       <li>イベント：<a href="https://9db.jp/pokemongo/data/17299">https://9db.jp/pokemongo/data/17299</a></li>
@@ -138,7 +138,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-30g</p>
+  <p id="version">バージョン v12-30h</p>
 </footer>
   </div>
   <div id="col-right">
@@ -250,12 +250,26 @@ function buildCalendarEvents(data) {
       start: Date.parse(i.start), end: i.end ? Date.parse(i.end) : Date.parse(i.start), allDay: false };
   });
 }
+function calEffectiveEnd(e) {
+  // 日付のみの予定は end=start（その日の0時）で来るため、その日の終わりを期限として扱う
+  return e.end > e.start ? e.end : e.start + 86400e3;
+}
+function sortByRemaining(events, now) {
+  // 終了までの残り時間が短い順（期限が近いものが上）。終了済みは最後へ回す
+  return events.sort(function (a, b) {
+    var aEnd = calEffectiveEnd(a), bEnd = calEffectiveEnd(b);
+    var aDone = aEnd <= now, bDone = bEnd <= now;
+    if (aDone !== bDone) return aDone ? 1 : -1;
+    if (aDone) return (bEnd - aEnd) || (b.start - a.start);
+    return (aEnd - bEnd) || (a.start - b.start);
+  });
+}
 function eventsOnDay(dayStart) {
   var dayEnd = dayStart + 86400e3;
-  return calState.events.filter(function (e) {
+  return sortByRemaining(calState.events.filter(function (e) {
     var end = e.end > e.start ? e.end : e.start + 1;
     return e.start < dayEnd && end > dayStart;
-  }).sort(function (a, b) { return a.start - b.start; });
+  }), Date.now());
 }
 function calCard(e, dayStart, now) {
   var when;
