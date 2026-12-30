@@ -37,6 +37,28 @@ h2:first-child{margin-top:4px}
 footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:640px;margin:0 auto}
 #manual{display:none;background:#fff;border-radius:14px;padding:16px;font-size:15px;line-height:1.8;margin-bottom:12px}
 #manual-btn{width:100%;padding:14px;font-size:16px;font-weight:700;border:2px solid #1b6ac9;border-radius:14px;background:#fff;color:#1b6ac9;cursor:pointer;margin-top:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.cal-head button{padding:10px 16px;font-size:16px;font-weight:700;border:2px solid #1b6ac9;border-radius:12px;background:#fff;color:#1b6ac9;cursor:pointer}
+#cal-title{font-size:20px;font-weight:800;color:#0d4a94}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-dow{text-align:center;font-size:13px;font-weight:700;color:#5b7a99;padding:4px 0}
+.cal-dow.sun{color:#c62828}.cal-dow.sat{color:#1b6ac9}
+.cal-cell{min-width:0;min-height:58px;background:#fff;border:2px solid transparent;border-radius:10px;padding:3px;cursor:pointer;text-align:left;font:inherit;color:inherit;overflow:hidden}
+.cal-cell.other{opacity:.38}
+.cal-cell.today{border-color:#f2a900;background:#fff8e1}
+.cal-cell.selected{border-color:#1b6ac9;background:#e3eefb}
+.cal-num{font-size:14px;font-weight:800;line-height:1.2}
+.cal-cell.sun .cal-num{color:#c62828}.cal-cell.sat .cal-num{color:#1b6ac9}
+.cal-ev{display:block;font-size:9px;line-height:1.25;font-weight:700;color:#fff;border-radius:4px;padding:1px 3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-more{font-size:9px;color:#5b7a99;font-weight:700}
+.cat-event{background:#1b6ac9}.cat-raid{background:#7b4bc4}.cat-hour{background:#e07b00}.cat-showcase{background:#2e9e57}.cat-gbl{background:#d14d8f}.cat-other{background:#7a8a99}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.cal-legend span{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px}
+#cal-note{font-size:13px;color:#5b7a99;margin-top:8px;line-height:1.6}
+.gcal-btn{display:block;text-align:center;padding:14px;font-size:16px;font-weight:700;border-radius:14px;background:#1b6ac9;color:#fff;text-decoration:none;margin:8px 0}
+#gcal-frame{width:100%;height:600px;border:0;border-radius:14px;background:#fff}
+#manual ul{margin:6px 0 6px 20px}
+#manual a{word-break:break-all}
 </style>
 </head>
 <body>
@@ -49,20 +71,46 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 <nav>
   <button id="tab-today" class="active">今日</button>
   <button id="tab-later">明日以降</button>
+  <button id="tab-calendar">カレンダー</button>
 </nav>
 <main>
   <section id="view-today"></section>
   <section id="view-later" style="display:none"></section>
+  <section id="view-calendar" style="display:none">
+    <div class="cal-head">
+      <button id="cal-prev" aria-label="前月">‹ 前月</button>
+      <div id="cal-title"></div>
+      <button id="cal-next" aria-label="翌月">翌月 ›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend">
+      <span class="cat-event">イベント</span><span class="cat-raid">レイド</span><span class="cat-hour">平日アワー</span><span class="cat-showcase">おひろめ</span><span class="cat-gbl">GBL</span><span class="cat-other">その他</span>
+    </div>
+    <div id="cal-note"></div>
+    <div id="cal-day"></div>
+    <h2>みんポケ公式カレンダー（Google）</h2>
+    <p id="gcal-note" style="font-size:13px;color:#5b7a99;line-height:1.6">イベント・レイド・GBL・おひろめ・平日アワーの5種類をまとめて表示します。表示されない時は下のボタンから開いてください。</p>
+    <a class="gcal-btn" href="https://calendar.google.com/calendar/embed?ctz=Asia%2FTokyo&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;src=2nclt7v3s4f5vh7t3qeh6tdb5c0l2k0i%40import.calendar.google.com&amp;color=%231b6ac9&amp;src=pn7vkqgmh71htihhidafr15en21fsah2%40import.calendar.google.com&amp;color=%237b4bc4&amp;src=lpimkt9g0mp55davromjm4qll981la18%40import.calendar.google.com&amp;color=%23d14d8f&amp;src=ok08qsl95ahrhgnh6pf68m3ufmjbv01h%40import.calendar.google.com&amp;color=%232e9e57&amp;src=e62882kg7nhsim13ouclhru0quvp6m38%40import.calendar.google.com&amp;color=%23e07b00" target="_blank" rel="noopener">Googleカレンダーを開く</a>
+    <iframe id="gcal-frame" title="みんポケ ポケモンGOカレンダー" src="https://calendar.google.com/calendar/embed?ctz=Asia%2FTokyo&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;src=2nclt7v3s4f5vh7t3qeh6tdb5c0l2k0i%40import.calendar.google.com&amp;color=%231b6ac9&amp;src=pn7vkqgmh71htihhidafr15en21fsah2%40import.calendar.google.com&amp;color=%237b4bc4&amp;src=lpimkt9g0mp55davromjm4qll981la18%40import.calendar.google.com&amp;color=%23d14d8f&amp;src=ok08qsl95ahrhgnh6pf68m3ufmjbv01h%40import.calendar.google.com&amp;color=%232e9e57&amp;src=e62882kg7nhsim13ouclhru0quvp6m38%40import.calendar.google.com&amp;color=%23e07b00" loading="lazy"></iframe>
+  </section>
   <button id="manual-btn">取説はコチラ</button>
   <div id="manual">
-    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に見られます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
+    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップするとその日の予定一覧が出ます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
+    <p><b>自分のGoogleカレンダーへ登録</b>：みんポケのカレンダーは、自分のGoogleカレンダーにも登録できます。パソコンのGoogleカレンダーで「他のカレンダー」の＋→「URLで追加」を開き、下のURLを1つずつ貼ってください。スマホのGoogleカレンダーアプリにも同期されます。</p>
+    <ul>
+      <li>イベント：<a href="https://9db.jp/pokemongo/data/17299">https://9db.jp/pokemongo/data/17299</a></li>
+      <li>レイド：<a href="https://9db.jp/pokemongo/data/17300">https://9db.jp/pokemongo/data/17300</a></li>
+      <li>GBL：<a href="https://9db.jp/pokemongo/data/17301">https://9db.jp/pokemongo/data/17301</a></li>
+      <li>おひろめ：<a href="https://9db.jp/pokemongo/data/17302">https://9db.jp/pokemongo/data/17302</a></li>
+      <li>平日アワー：<a href="https://9db.jp/pokemongo/data/17303">https://9db.jp/pokemongo/data/17303</a></li>
+    </ul>
     <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
     <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
-    <p id="version">v12-30b</p>
+    <p id="version">v12-30c</p>
   </div>
 </main>
 <footer>
-  情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
+  情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
 </footer>
 <script>
@@ -107,6 +155,104 @@ function section(title, items, now, emptyText) {
   var html = '<h2>' + title + '</h2>';
   if (!items.length) return html + '<div class="empty">' + emptyText + '</div>';
   return html + items.map(function (i) { return card(i, now); }).join('');
+}
+var CAL_LABEL = { event: 'イベント', raid: 'レイド', hour: '平日アワー', showcase: 'おひろめ', gbl: 'GBL', other: 'その他' };
+var calState = { events: [], year: null, month: null, selected: null, source: '' };
+function calCategory(item) {
+  if (item.category && CAL_LABEL[item.category]) return item.category;
+  var k = item.kinds || [];
+  if (k.includes('raid')) return 'raid';
+  if (/アワー/.test(item.title || '')) return 'hour';
+  if (/おひろめ/.test(item.title || '')) return 'showcase';
+  if (/GBL|バトルリーグ/.test(item.title || '')) return 'gbl';
+  if (k.includes('event') || k.includes('timed')) return 'event';
+  return 'other';
+}
+function buildCalendarEvents(data) {
+  if (data.calendar && data.calendar.length) {
+    calState.source = 'みんポケのカレンダー情報';
+    return data.calendar.filter(function (e) { return e.start; }).map(function (e) {
+      return { title: e.title, url: e.url, source: e.source || 'みんポケ', category: calCategory(e),
+        categoryLabel: e.categoryLabel || CAL_LABEL[calCategory(e)], start: Date.parse(e.start),
+        end: e.end ? Date.parse(e.end) : Date.parse(e.start), allDay: !!e.allDay };
+    });
+  }
+  calState.source = 'みんポケカレンダーが取れないため、記事から抽出した予定で表示中';
+  return (data.items || []).filter(function (i) { return i.start; }).map(function (i) {
+    var c = calCategory(i);
+    return { title: i.title, url: i.url, source: i.source, category: c, categoryLabel: CAL_LABEL[c],
+      start: Date.parse(i.start), end: i.end ? Date.parse(i.end) : Date.parse(i.start), allDay: false };
+  });
+}
+function eventsOnDay(dayStart) {
+  var dayEnd = dayStart + 86400e3;
+  return calState.events.filter(function (e) {
+    var end = e.end > e.start ? e.end : e.start + 1;
+    return e.start < dayEnd && end > dayStart;
+  }).sort(function (a, b) { return a.start - b.start; });
+}
+function calCard(e, dayStart, now) {
+  var when;
+  if (e.allDay) when = fmtDate(e.start) + '（終日）';
+  else if (e.start >= dayStart && e.end < dayStart + 86400e3) when = fmtTime(e.start) + ' 〜 ' + fmtTime(e.end);
+  else when = fmtDT(e.start) + ' 〜 ' + fmtDT(e.end);
+  var remain = '';
+  if (e.end > now && e.start <= now) remain = '<div class="remain">終了まであと' + remainText(e.end, now) + '</div>';
+  else if (e.start > now) remain = '<div class="remain">開始まであと' + remainText(e.start, now) + '</div>';
+  return '<a class="card" href="' + esc(e.url) + '" target="_blank" rel="noopener">'
+    + '<div class="meta"><span class="tag">' + esc(e.source) + '</span>'
+    + '<span class="cal-ev cat-' + e.category + '" style="display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin:0">' + esc(e.categoryLabel) + '</span></div>'
+    + '<div class="title">' + esc(e.title) + '</div><div class="when">' + when + '</div>' + remain + '</a>';
+}
+function renderCalendar() {
+  var now = Date.now();
+  var today0 = jstDayStart(now);
+  if (calState.year === null) {
+    var p0 = jstParts(now);
+    calState.year = p0.y; calState.month = p0.m; calState.selected = today0;
+  }
+  var y = calState.year, m = calState.month;
+  document.getElementById('cal-title').textContent = y + '年' + m + '月';
+  document.getElementById('cal-note').textContent = calState.source + '（' + calState.events.length + '件）。日をタップすると予定一覧が出ます。';
+  var first = Date.UTC(y, m - 1, 1) - JST_OFFSET;
+  var firstDow = jstParts(first).dow;
+  var gridStart = first - firstDow * 86400e3;
+  var html = '日月火水木金土'.split('').map(function (d, i) {
+    return '<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + d + '</div>';
+  }).join('');
+  for (var i = 0; i < 42; i++) {
+    var day = gridStart + i * 86400e3;
+    var p = jstParts(day);
+    var evs = eventsOnDay(day);
+    var cls = 'cal-cell' + (p.m !== m ? ' other' : '') + (day === today0 ? ' today' : '')
+      + (day === calState.selected ? ' selected' : '') + (p.dow === 0 ? ' sun' : p.dow === 6 ? ' sat' : '');
+    html += '<button class="' + cls + '" data-day="' + day + '"><span class="cal-num">' + p.d + '</span>'
+      + evs.slice(0, 2).map(function (e) {
+          return '<span class="cal-ev cat-' + e.category + '">' + esc(e.title) + '</span>';
+        }).join('')
+      + (evs.length > 2 ? '<span class="cal-more">+' + (evs.length - 2) + '件</span>' : '')
+      + '</button>';
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+  var cells = document.querySelectorAll('.cal-cell');
+  cells.forEach(function (c) {
+    c.addEventListener('click', function () {
+      calState.selected = Number(c.getAttribute('data-day'));
+      var pp = jstParts(calState.selected);
+      calState.year = pp.y; calState.month = pp.m;
+      renderCalendar();
+    });
+  });
+  var sel = calState.selected;
+  var dayEvs = eventsOnDay(sel);
+  document.getElementById('cal-day').innerHTML = '<h2>' + fmtDate(sel) + ' の予定（' + dayEvs.length + '件）</h2>'
+    + (dayEvs.length ? dayEvs.map(function (e) { return calCard(e, sel, now); }).join('')
+      : '<div class="empty">この日の予定はありません</div>');
+}
+function moveMonth(diff) {
+  var d = new Date(Date.UTC(calState.year, calState.month - 1 + diff, 1));
+  calState.year = d.getUTCFullYear(); calState.month = d.getUTCMonth() + 1;
+  renderCalendar();
 }
 function render(data) {
   var now = Date.now();
@@ -166,16 +312,27 @@ function render(data) {
   if (!later.length && !ongoing.length) html += '<div class="empty">明日以降の予定情報はありません</div>';
   if (undated.length) html += section('📰 日付未定・その他', undated, now, '');
   document.getElementById('view-later').innerHTML = html;
+  calState.events = buildCalendarEvents(data);
+  var calStatus = (data.status || {})['みんポケカレンダー'];
+  if (calStatus && !calStatus.ok) {
+    document.getElementById('updated').textContent += '／カレンダー取得一部失敗（' + (calStatus.okSources || 0) + '/5種類、前回分・抽出分で表示）';
+  }
+  renderCalendar();
 }
 function showTab(which) {
   document.getElementById('view-today').style.display = which === 'today' ? '' : 'none';
   document.getElementById('view-later').style.display = which === 'later' ? '' : 'none';
+  document.getElementById('view-calendar').style.display = which === 'calendar' ? '' : 'none';
   document.getElementById('tab-today').classList.toggle('active', which === 'today');
   document.getElementById('tab-later').classList.toggle('active', which === 'later');
+  document.getElementById('tab-calendar').classList.toggle('active', which === 'calendar');
   window.scrollTo(0, 0);
 }
 document.getElementById('tab-today').addEventListener('click', function () { showTab('today'); });
 document.getElementById('tab-later').addEventListener('click', function () { showTab('later'); });
+document.getElementById('tab-calendar').addEventListener('click', function () { showTab('calendar'); });
+document.getElementById('cal-prev').addEventListener('click', function () { moveMonth(-1); });
+document.getElementById('cal-next').addEventListener('click', function () { moveMonth(1); });
 document.getElementById('manual-btn').addEventListener('click', function () {
   var m = document.getElementById('manual');
   m.style.display = m.style.display === 'block' ? 'none' : 'block';

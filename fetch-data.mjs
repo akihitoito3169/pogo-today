@@ -308,6 +308,99 @@ function weeklyItems(ref, items) {
   return out;
 }
 
+// みんポケ（9db.jp）のiCalカレンダー。タイトル・日付・時刻・リンクだけを正規化する。
+// Cloudflareのbot確認で取得できない場合があるため、失敗した種類は前回分を保持する。
+const ICAL_SOURCES = [
+  { category: 'event', label: 'イベント', url: 'https://9db.jp/pokemongo/data/17299' },
+  { category: 'showcase', label: 'おひろめ', url: 'https://9db.jp/pokemongo/data/17302' },
+  { category: 'hour', label: '平日アワー', url: 'https://9db.jp/pokemongo/data/17303' },
+  { category: 'raid', label: 'レイド', url: 'https://9db.jp/pokemongo/data/17300' },
+  { category: 'gbl', label: 'GBL', url: 'https://9db.jp/pokemongo/data/17301' },
+];
+const icalUnescape = (s) => s.replace(/\\n/gi, '\n').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\').trim();
+function parseIcalDate(v) {
+  v = v.trim();
+  let m = v.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (m) return { iso: isoJST(+m[1], +m[2], +m[3]), dateOnly: true };
+  m = v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);
+  if (m) {
+    if (m[7]) return { iso: new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6])).toISOString(), dateOnly: false };
+    return { iso: isoJST(+m[1], +m[2], +m[3], +m[4], +m[5]), dateOnly: false };
+  }
+  return null;
+}
+function parseIcal(text, src, ref) {
+  if (!/BEGIN:VCALENDAR/.test(text) || !/BEGIN:VEVENT/.test(text)) throw new Error('iCal形式ではありません（bot確認ページの可能性）');
+  const lines = text.replace(/\r\n/g, '\n').replace(/\n[ \t]/g, '').split('\n');
+  const events = [];
+  let cur = null;
+  for (const line of lines) {
+    if (line === 'BEGIN:VEVENT') { cur = {}; continue; }
+    if (line === 'END:VEVENT') {
+      if (cur && cur.SUMMARY && cur.DTSTART) {
+        const s = parseIcalDate(cur.DTSTART);
+        let e = cur.DTEND ? parseIcalDate(cur.DTEND) : null;
+        const desc = icalUnescape(cur.DESCRIPTION || '');
+        const urlM = desc.match(/https?:\/\/[^\s]+/);
+        // 期間の長いイベントは開始日のみの日付表記で、実際の期間は説明文にある
+        const per = desc.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})\s*[〜~～]\s*(?:(\d{1,2})\/(\d{1,2})\s+)?(\d{1,2}):(\d{2})/);
+        let start = s && s.iso, end = e && e.iso, allDay = !!(s && s.dateOnly);
+        if (per && s && s.dateOnly) {
+          const sy = +s.iso.slice(0, 4);
+          start = isoJST(sy, +per[1], +per[2], +per[3], +per[4]);
+          const em = per[5] ? +per[5] : +per[1], ed = per[6] ? +per[6] : +per[2];
+          let ey = sy;
+          if (Date.parse(isoJST(ey, em, ed, +per[7], +per[8])) < Date.parse(start)) ey += 1;
+          end = isoJST(ey, em, ed, +per[7], +per[8]);
+          allDay = false;
+        }
+        if (start && end && Date.parse(end) < Date.parse(start)) end = start;
+        if (start) events.push({
+          id: 'ical-' + src.category + '-' + (cur.UID || events.length),
+          title: icalUnescape(cur.SUMMARY).replace(/^▶\s*/, ''),
+          url: urlM ? urlM[0] : src.url,
+          source: 'みんポケ', category: src.category, categoryLabel: src.label,
+          start, end: end || start, allDay,
+        });
+      }
+      cur = null; continue;
+    }
+    if (!cur) continue;
+    const idx = line.indexOf(':');
+    if (idx < 0) continue;
+    const key = line.slice(0, idx).split(';')[0].toUpperCase();
+    if (['UID', 'SUMMARY', 'DESCRIPTION', 'DTSTART', 'DTEND'].includes(key)) cur[key] = line.slice(idx + 1);
+  }
+  if (!events.length) throw new Error('iCalに予定がありません');
+  const from = Date.now() - 62 * 86400e3, to = Date.now() + 366 * 86400e3;
+  return events.filter((ev) => Date.parse(ev.end) >= from && Date.parse(ev.start) <= to)
+    .sort((a, b) => a.start.localeCompare(b.start));
+}
+async function fetchCalendar(prevCalendar, ref) {
+  const calendar = [], details = {};
+  let okCount = 0;
+  for (const src of ICAL_SOURCES) {
+    try {
+      const text = await fetchText(src.url);
+      const got = parseIcal(text, src, ref);
+      calendar.push(...got);
+      details[src.label] = { ok: true, count: got.length };
+      okCount++;
+      console.log('カレンダー', src.label, got.length, '件');
+    } catch (e) {
+      const kept = (prevCalendar || []).filter((ev) => ev.category === src.category);
+      calendar.push(...kept);
+      details[src.label] = { ok: false, error: e.message, keptPrevious: kept.length };
+      console.error('カレンダー取得失敗:', src.label, e.message, '前回保持', kept.length, '件');
+    }
+  }
+  calendar.sort((a, b) => a.start.localeCompare(b.start));
+  return {
+    calendar,
+    status: { ok: okCount === ICAL_SOURCES.length, count: calendar.length, okSources: okCount, details },
+  };
+}
+
 async function main() {
   const ref = jstNow();
   let prev = { items: [] };
@@ -376,12 +469,15 @@ async function main() {
   });
   items.sort((a, b) => (a.start || a.publishedAt || '9999').localeCompare(b.start || b.publishedAt || '9999'));
 
+  const cal = await fetchCalendar(prev.calendar || [], ref);
+  status['みんポケカレンダー'] = cal.status;
+
   const data = {
     generatedAt: new Date().toISOString(),
     generatedAtJST: new Date(Date.now() + JST).toISOString().replace('Z', '+09:00'),
-    status, items,
+    status, items, calendar: cal.calendar,
   };
   writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
-  console.log('data.json 書き出し:', items.length, '件');
+  console.log('data.json 書き出し:', items.length, '件 / カレンダー', cal.calendar.length, '件');
 }
 main();
