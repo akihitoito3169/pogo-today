@@ -79,6 +79,13 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 .alert-meta{font-size:13px;color:#7a4a4a;margin-top:5px}
 .alert-x{display:block;text-align:center;padding:14px;font-size:16px;font-weight:700;border-radius:14px;background:#111;color:#fff;text-decoration:none;margin-top:4px}
 
+
+#day-overlay{display:none;position:fixed;inset:0;z-index:40;background:rgba(10,30,55,.55);align-items:center;justify-content:center;padding:16px}
+#day-overlay.show{display:flex}
+#day-box{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:85dvh;overflow-y:auto;padding:20px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35);position:relative}
+#day-box h2{margin:0 40px 10px 0;color:#0d4a94;font-size:19px}
+#day-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#dcebfb;color:#0d4a94;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+
 @media (orientation:landscape) and (min-width:900px) and (min-height:600px){
   html,body{height:100%}
   body{display:flex;flex-direction:column;height:100dvh;padding-bottom:0;overflow:hidden}
@@ -115,7 +122,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   <section id="view-later" style="display:none"></section>
   <button id="manual-btn">取説はコチラ</button>
   <div id="manual">
-    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップするとその日の予定一覧が出ます。タブレット横画面では左に今日／明日以降、右にカレンダーを並べて表示し、左右別々にスクロールできます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
+    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に、「カレンダー」タブで月表示の予定が見られます。日をタップすると、その日の予定がポップアップで出ます（下にも一覧が出ます）。タブレット横画面では左に今日／明日以降、右にカレンダーを並べて表示し、左右別々にスクロールできます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
     <p><b>自分のGoogleカレンダーへ登録</b>：みんポケのカレンダーは、自分のGoogleカレンダーにも登録できます。パソコンのGoogleカレンダーで「他のカレンダー」の＋→「URLで追加」を開き、下のURLを1つずつ貼ってください。スマホのGoogleカレンダーアプリにも同期されます。</p>
     <ul>
       <li>イベント：<a href="https://9db.jp/pokemongo/data/17299">https://9db.jp/pokemongo/data/17299</a></li>
@@ -131,7 +138,7 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-30f</p>
+  <p id="version">バージョン v12-30g</p>
 </footer>
   </div>
   <div id="col-right">
@@ -162,6 +169,14 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
     <p id="alert-note">みんポケ・公式で不具合系の速報が出ています。詳細は元記事と公式サポートXで確認してください。</p>
     <div id="alert-items"></div>
     <a class="alert-x" href="https://x.com/EXPSupportJP" target="_blank" rel="noopener">公式サポートX（@EXPSupportJP）を開く</a>
+  </div>
+</div>
+
+<div id="day-overlay" role="dialog" aria-modal="true" aria-labelledby="day-heading">
+  <div id="day-box">
+    <button id="day-close" aria-label="閉じる">✕</button>
+    <h2 id="day-heading"></h2>
+    <div id="day-items"></div>
   </div>
 </div>
 <script>
@@ -292,6 +307,7 @@ function renderCalendar() {
       var pp = jstParts(calState.selected);
       calState.year = pp.y; calState.month = pp.m;
       renderCalendar();
+      showDayPopup(calState.selected);
     });
   });
   var sel = calState.selected;
@@ -299,6 +315,24 @@ function renderCalendar() {
   document.getElementById('cal-day').innerHTML = '<h2>' + fmtDate(sel) + ' の予定（' + dayEvs.length + '件）</h2>'
     + (dayEvs.length ? dayEvs.map(function (e) { return calCard(e, sel, now); }).join('')
       : '<div class="empty">この日の予定はありません</div>');
+}
+
+function closeDayPopup() {
+  var ov = document.getElementById('day-overlay');
+  ov.classList.remove('show');
+  ov.style.display = 'none';
+}
+function showDayPopup(dayStart) {
+  var now = Date.now();
+  var evs = eventsOnDay(dayStart);
+  document.getElementById('day-heading').textContent = '📅 ' + fmtDate(dayStart) + ' の予定（' + evs.length + '件）';
+  document.getElementById('day-items').innerHTML = evs.length
+    ? evs.map(function (e) { return calCard(e, dayStart, now); }).join('')
+    : '<div class="empty">この日の予定はありません</div>';
+  var ov = document.getElementById('day-overlay');
+  ov.style.display = 'flex';
+  ov.classList.add('show');
+  document.getElementById('day-box').scrollTop = 0;
 }
 function moveMonth(diff) {
   var d = new Date(Date.UTC(calState.year, calState.month - 1 + diff, 1));
@@ -335,7 +369,16 @@ document.getElementById('alert-close').addEventListener('click', closeAlert);
 document.getElementById('alert-overlay').addEventListener('click', function (ev) {
   if (ev.target === this) closeAlert();
 });
-document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAlert(); });
+document.getElementById('day-close').addEventListener('click', closeDayPopup);
+document.getElementById('day-overlay').addEventListener('click', function (ev) {
+  if (ev.target === this) closeDayPopup();
+});
+document.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Escape') return;
+  // 不具合ポップアップが上（優先）。開いていればそちらを先に閉じる
+  if (document.getElementById('alert-overlay').classList.contains('show')) closeAlert();
+  else closeDayPopup();
+});
 function render(data) {
   var now = Date.now();
   var today0 = jstDayStart(now), tomorrow0 = today0 + 86400e3;
