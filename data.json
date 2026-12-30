@@ -1,0 +1,671 @@
+{
+  "generatedAt": "2026-12-29T23:58:45.677Z",
+  "generatedAtJST": "2026-12-30T08:58:45.677+09:00",
+  "status": {
+    "みんポケ": {
+      "ok": true,
+      "count": 25
+    },
+    "公式": {
+      "ok": true,
+      "count": 22
+    }
+  },
+  "items": [
+    {
+      "id": "minpoke-68771",
+      "title": "【コピーレイドデイ】みんなの感想は？「6時じゃなくて5時じゃねぇか」コピー御三家はメスがいない？アーマード100は「鎧外して普通のミュウツーに」…映画を思い出す声も",
+      "url": "https://minpoke.net/68771/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-20T03:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "raid",
+        "timed",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "レイドバトル",
+        "アーマードミュウツー",
+        "コピーポケモン",
+        "レイドデイ"
+      ]
+    },
+    {
+      "id": "minpoke-68806",
+      "title": "【メガシンカ】スーパーマックス、次はどれにする？「攻撃が上がる奴はレイド向き、耐久が上がる奴はGBL向き」エナジー5000が遠い…みんなの相談",
+      "url": "https://minpoke.net/68806/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-20T09:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "raid"
+      ],
+      "categories": [
+        "レイドバトル",
+        "スーパーマックス",
+        "メガエナジー",
+        "メガシンカ"
+      ]
+    },
+    {
+      "id": "minpoke-68820",
+      "title": "【田舎】スーパーメガレイドは「一段階上の田舎差別」！？無料分さえ消化できない…「駅や公園ならパワスポ作れるだろ」みんなの地方のレイド事情",
+      "url": "https://minpoke.net/68820/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-21T03:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "raid"
+      ],
+      "categories": [
+        "レイドバトル",
+        "スーパーメガレイド",
+        "レイド",
+        "田舎"
+      ]
+    },
+    {
+      "id": "minpoke-68853",
+      "title": "【メガユキメノコ】GBLで使える？「SCP約200下がる」「使うなら非メガ一択」…レイド向きの声が多数",
+      "url": "https://minpoke.net/68853/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-22T03:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "raid"
+      ],
+      "categories": [
+        "レイドバトル",
+        "GOバトルリーグ",
+        "メガシンカ",
+        "メガユキメノコ",
+        "ユキメノコ"
+      ]
+    },
+    {
+      "id": "official-winter-holiday-2026",
+      "title": "『Pokémon GO』の「ウィンターイベント」で、冬らしい出会いを楽しもう",
+      "url": "https://pokemongo.com/ja/news/winter-holiday-2026",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2026-12-22T10:00:00+09:00",
+      "end": "2026-12-28T20:00:00+09:00",
+      "kinds": [
+        "event",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "minpoke-68892",
+      "title": "【明日から】伝説レイドはルギア！23日18時からレイドアワー、29日まで…メガレイドはメガオニゴーリ",
+      "url": "https://minpoke.net/68892/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-22T11:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "raid",
+        "timed",
+        "deadline"
+      ],
+      "categories": [
+        "レイドバトル",
+        "メガオニゴーリ",
+        "ルギア",
+        "レイドアワー",
+        "伝説レイド"
+      ]
+    },
+    {
+      "id": "minpoke-69056",
+      "title": "【リーシャンふかの日】みんなの感想は？「1玉目で色違い」「60個割って色違いなし」…寒くてもう歩けない人も",
+      "url": "https://minpoke.net/69056/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-27T03:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "timed",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "ふかの日",
+        "リーシャン",
+        "色違い"
+      ]
+    },
+    {
+      "id": "minpoke-69103",
+      "title": "【2026年ふりかえり】10周年の年、秋からのポケGOは？ワイルドエリア仙台・ムゲンダイナ再来・スーパーメガレイド…来年はメガユキメノコとアローラ",
+      "url": "https://minpoke.net/69103/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-28T03:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "raid",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "10周年",
+        "スーパーメガレイド",
+        "ムゲンダイナ",
+        "ワイルドエリア"
+      ]
+    },
+    {
+      "id": "minpoke-69090",
+      "title": "【今日】マックスマンデーはダイマックスコイキング！6時〜21時、パワースポットが多めの日",
+      "url": "https://minpoke.net/69090/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-27T22:30:00.000Z",
+      "start": "2026-12-28T06:00:00+09:00",
+      "end": "2026-12-28T21:00:00+09:00",
+      "kinds": [
+        "timed",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "コイキング",
+        "ダイマックス",
+        "マックスマンデー"
+      ]
+    },
+    {
+      "id": "minpoke-68319",
+      "title": "【リモート交換】何をタグに置いてる？「現地背景なら需要ある」色じゃない神宮ピカチュウで色伝説も…伝説・地域限定は「置いてあると嬉しい」(12/28更新)",
+      "url": "https://minpoke.net/68319/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-28T09:30:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "キラポケモン",
+        "リモート交換",
+        "交換"
+      ]
+    },
+    {
+      "id": "minpoke-69130",
+      "title": "【12/30 20時まで】ウィンターイベントのGOパス、リワード受け取った？12月のGOパスは1/5まで、最後はキュレム…1/2・3はポイント上限なし",
+      "url": "https://minpoke.net/69130/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-28T23:00:00.000Z",
+      "start": null,
+      "end": "2026-12-30T20:00:00+09:00",
+      "kinds": [
+        "bonus",
+        "deadline",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "GOパス"
+      ]
+    },
+    {
+      "id": "minpoke-68293",
+      "title": "【速報】お正月イベントは12/29〜1/4！3つのコースから選ぶタイムチャレンジ、色違いケーシィ・エイパム・アシマリ、キラ確定の交換が55匹に(12/29更新)",
+      "url": "https://minpoke.net/68293/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-29T03:40:00.000Z",
+      "start": "2026-12-29T00:00:00+09:00",
+      "end": "2027-01-04T23:59:00+09:00",
+      "kinds": [
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "お正月",
+        "キラポケモン",
+        "色違い"
+      ]
+    },
+    {
+      "id": "minpoke-69161-sub-0",
+      "title": "リワード受け取り期限",
+      "url": "https://minpoke.net/69161/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-29T07:30:00.000Z",
+      "start": null,
+      "end": "2027-02-02T10:00:00+09:00",
+      "kinds": [
+        "deadline"
+      ],
+      "categories": [
+        "イベント",
+        "GO Tour",
+        "ヨワシ"
+      ]
+    },
+    {
+      "id": "minpoke-69132",
+      "title": "【年末年始】ポケGOはイベント少なめ？「今年の正月イベントはショボいな」「親族集まってゆっくりしてほしいという運営の優しさか」…今日10時からお正月イベント",
+      "url": "https://minpoke.net/69132/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-29T03:00:00.000Z",
+      "start": "2026-12-29T10:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "お正月"
+      ]
+    },
+    {
+      "id": "official-new-years-2027",
+      "title": "『Pokémon GO』のお正月イベントで2027年の始まりをお祝いしよう",
+      "url": "https://pokemongo.com/ja/news/new-years-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2026-12-29T10:00:00+09:00",
+      "end": "2027-01-04T20:00:00+09:00",
+      "kinds": [
+        "event",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "minpoke-69168",
+      "title": "【お正月イベント】2kmタマゴからベビィ18種！エレズン・リオル・ピンプク…でも「イベント中に10キロタマゴ取得」2km確定ではないので注意",
+      "url": "https://minpoke.net/69168/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-29T23:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "タマゴ",
+        "お正月"
+      ]
+    },
+    {
+      "id": "official-new-years-2027-sub-1",
+      "title": "キラ確定交換の上限変更",
+      "url": "https://pokemongo.com/ja/news/new-years-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2026-12-30T03:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "weekly-レイドアワー-2026-12-30",
+      "title": "レイドアワー（毎週水曜・対象は公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-dec2026",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2026-12-30T18:00:00+09:00",
+      "end": "2026-12-30T19:00:00+09:00",
+      "kinds": [
+        "raid",
+        "timed"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "weekly-スポットライトアワー-2026-12-31",
+      "title": "スポットライトアワー（毎週木曜・対象とボーナスは公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-dec2026",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2026-12-31T18:00:00+09:00",
+      "end": "2026-12-31T19:00:00+09:00",
+      "kinds": [
+        "timed",
+        "bonus"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "minpoke-69136",
+      "title": "【1/2はキモリ】お正月のコミュデイ、やる？「予定ずらして新宿行く」「お正月特番見ながら家でやる」…ハードプラントは21時までに進化",
+      "url": "https://minpoke.net/69136/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-29T09:00:00.000Z",
+      "start": "2027-01-02T00:00:00+09:00",
+      "end": "2027-01-02T21:00:00+09:00",
+      "kinds": [
+        "timed",
+        "deadline",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "キモリ",
+        "コミュニティ・デイ"
+      ]
+    },
+    {
+      "id": "official-communitydayclassic-treecko-jan-2027",
+      "title": "2027年1月の「コミュニティ・デイ（復刻）」：「キモリ」",
+      "url": "https://pokemongo.com/ja/news/communitydayclassic-treecko-jan-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-02T14:00:00+09:00",
+      "end": "2027-01-02T17:00:00+09:00",
+      "kinds": [
+        "timed",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "weekly-マックスマンデー-2027-01-04",
+      "title": "マックスマンデー（毎週月曜・対象は公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-04T06:00:00+09:00",
+      "end": "2027-01-04T21:00:00+09:00",
+      "kinds": [
+        "timed"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "official-winter-marathon-warming-up-2027",
+      "title": "「冬の遠足：ウォーミングアップ」イベントで、新年の冒険に向けてウォーミングアップしよう！",
+      "url": "https://pokemongo.com/ja/news/winter-marathon-warming-up-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-05T10:00:00+09:00",
+      "end": "2027-01-11T20:00:00+09:00",
+      "kinds": [
+        "event",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "weekly-レイドアワー-2027-01-06",
+      "title": "レイドアワー（毎週水曜・対象は公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-06T18:00:00+09:00",
+      "end": "2027-01-06T19:00:00+09:00",
+      "kinds": [
+        "raid",
+        "timed"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "weekly-スポットライトアワー-2027-01-07",
+      "title": "スポットライトアワー（毎週木曜・対象とボーナスは公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-07T18:00:00+09:00",
+      "end": "2027-01-07T19:00:00+09:00",
+      "kinds": [
+        "timed",
+        "bonus"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "official-froslass-super-mega-raid-day-2027",
+      "title": "凍えるような「ユキメノコ」の「スーパーメガレイド・デイ」開催",
+      "url": "https://pokemongo.com/ja/news/froslass-super-mega-raid-day-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-09T10:00:00+09:00",
+      "end": "2027-01-10T13:00:00+09:00",
+      "kinds": [
+        "raid",
+        "event",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "weekly-マックスマンデー-2027-01-11",
+      "title": "マックスマンデー（毎週月曜・対象は公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-11T06:00:00+09:00",
+      "end": "2027-01-11T21:00:00+09:00",
+      "kinds": [
+        "timed"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
+      "id": "official-communityday-january-2027-charcadet",
+      "title": "2027年1月の「コミュニティ・デイ」：「カルボウ」",
+      "url": "https://pokemongo.com/ja/news/communityday-january-2027-charcadet",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-16T14:00:00+09:00",
+      "end": "2027-01-16T17:00:00+09:00",
+      "kinds": [
+        "timed",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "minpoke-68752",
+      "title": "【マックス粒子】使い道がない！？「取得しないか、取得して無駄強化かの二択」年内はマックスマンデーだけ…1月17日はインテレオン再開催で上限1,600",
+      "url": "https://minpoke.net/68752/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-19T23:00:00.000Z",
+      "start": "2027-01-17T00:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "timed",
+        "event"
+      ],
+      "categories": [
+        "レイドバトル",
+        "ダイマックス",
+        "マックスバトル",
+        "マックス粒子"
+      ]
+    },
+    {
+      "id": "minpoke-68193",
+      "title": "【速報】インテレオンのマックスバトルデイ、パワースポットが減った地域は1月17日に再開催！公式サポートが発表、くわしくは後日(12/18更新)",
+      "url": "https://minpoke.net/68193/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-18T01:01:00.000Z",
+      "start": "2027-01-17T00:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "timed",
+        "event"
+      ],
+      "categories": [
+        "レイドバトル"
+      ]
+    },
+    {
+      "id": "official-gmax-inteleon-returns",
+      "title": "「キョダイマックスインテレオン」の「マックスバトル」イベントに関して",
+      "url": "https://pokemongo.com/ja/news/gmax-inteleon-returns",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-17T09:00:00+09:00",
+      "end": "2027-01-17T18:00:00+09:00",
+      "kinds": [
+        "event",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "minpoke-69161",
+      "title": "【1月後半〜2月】ポケGOの予定まとめ！1/19からヨワシ初登場の「釣りに出かけています」、1/30・31はGOポイント上限なし…2月はGO Tour：アローラでタイプ：ヌル",
+      "url": "https://minpoke.net/69161/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-29T07:30:00.000Z",
+      "start": "2027-01-19T00:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "bonus",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "GO Tour",
+        "ヨワシ"
+      ]
+    },
+    {
+      "id": "official-gone-fishing-2027",
+      "title": "「釣りに出かけています」イベントで「ヨワシ」が初めて登場！仲間を集めて出発しよう",
+      "url": "https://pokemongo.com/ja/news/gone-fishing-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-19T10:00:00+09:00",
+      "end": "2027-01-25T20:00:00+09:00",
+      "kinds": [
+        "event",
+        "bonus"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-type-null-and-silvally",
+      "title": "「Pokémon GO Tour：アローラ地方」で、「タイプ：ヌル」と「シルヴァディ」が『Pokémon GO』に初めて登場！",
+      "url": "https://pokemongo.com/ja/news/type-null-and-silvally",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-03-01T10:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "event"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-gone-fishing-2027-sub-0",
+      "title": "リワード受け取り期限",
+      "url": "https://pokemongo.com/ja/news/gone-fishing-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": "2027-01-27T20:00:00+09:00",
+      "kinds": [
+        "deadline"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-winter-marathon-warming-up-2027-sub-0",
+      "title": "リワード受け取り期限",
+      "url": "https://pokemongo.com/ja/news/winter-marathon-warming-up-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": "2027-01-11T20:00:00+09:00",
+      "kinds": [
+        "deadline"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-winter-marathon-warming-up-2027-sub-1",
+      "title": "リワード受け取り期限",
+      "url": "https://pokemongo.com/ja/news/winter-marathon-warming-up-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": "2027-01-13T20:00:00+09:00",
+      "kinds": [
+        "deadline"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-monthly-content-update-jan2027",
+      "title": "1月の最新情報とゲームプレイ・遊びやすさに関するアップデート",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": null,
+      "kinds": [
+        "news"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-new-years-2027-sub-0",
+      "title": "リワード受け取り期限",
+      "url": "https://pokemongo.com/ja/news/new-years-2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": "2027-01-04T20:00:00+09:00",
+      "kinds": [
+        "deadline"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-live-events-ticketing-improvements-2026",
+      "title": "「Pokémon GO Tour：アローラ地方」に向けて、チケット購入の方法が新しくなりました！",
+      "url": "https://pokemongo.com/ja/news/live-events-ticketing-improvements-2026",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": null,
+      "kinds": [
+        "news"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-monthly-content-update-dec2026",
+      "title": "12月の最新情報",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-dec2026",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": null,
+      "kinds": [
+        "news"
+      ],
+      "categories": []
+    }
+  ]
+}

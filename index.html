@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ポケGO 今日の情報</title>
+<meta name="theme-color" content="#1b6ac9">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#eef4fb;color:#16324f;padding-bottom:40px}
+header{background:linear-gradient(135deg,#1b6ac9,#0d4a94);color:#fff;padding:16px 16px 12px}
+header h1{font-size:20px}
+#today-date{font-size:34px;font-weight:800;line-height:1.2;margin-top:2px}
+#updated{font-size:13px;opacity:.92;margin-top:4px}
+#warn{display:none;background:#fff3cd;color:#664d03;padding:10px 16px;font-size:14px}
+nav{display:flex;position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+nav button{flex:1;padding:16px 0;font-size:18px;font-weight:700;border:0;background:#fff;color:#5b7a99;cursor:pointer}
+nav button.active{color:#1b6ac9;border-bottom:4px solid #1b6ac9}
+main{padding:14px;max-width:640px;margin:0 auto}
+h2{font-size:17px;margin:20px 0 8px;color:#0d4a94}
+h2:first-child{margin-top:4px}
+.card{display:block;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(20,60,110,.10)}
+.card:active{background:#e3eefb}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#dcebfb;color:#0d4a94}
+.tag.src-official{background:#ffe9a8;color:#6b5200}
+.tag.urgent{background:#ffd9d9;color:#8f1d1d}
+.tag.bonus{background:#d7f2dc;color:#14632e}
+.tag.raid{background:#eadcff;color:#4b2a85}
+.title{font-size:16px;font-weight:700;line-height:1.45}
+.when{font-size:14px;color:#3d5a76;margin-top:5px}
+.remain{font-size:14px;font-weight:700;color:#c62828;margin-top:2px}
+.empty{background:#fff;border-radius:14px;padding:16px;color:#5b7a99;font-size:15px}
+.day-head{font-size:16px;font-weight:800;color:#0d4a94;margin:18px 0 8px}
+footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:640px;margin:0 auto}
+#manual{display:none;background:#fff;border-radius:14px;padding:16px;font-size:15px;line-height:1.8;margin-bottom:12px}
+#manual-btn{width:100%;padding:14px;font-size:16px;font-weight:700;border:2px solid #1b6ac9;border-radius:14px;background:#fff;color:#1b6ac9;cursor:pointer;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ポケGO 今日の情報</h1>
+  <div id="today-date">読み込み中…</div>
+  <div id="updated">最終更新を確認中…</div>
+</header>
+<div id="warn"></div>
+<nav>
+  <button id="tab-today" class="active">今日</button>
+  <button id="tab-later">明日以降</button>
+</nav>
+<main>
+  <section id="view-today"></section>
+  <section id="view-later" style="display:none"></section>
+  <button id="manual-btn">取説はコチラ</button>
+  <div id="manual">
+    <p><b>使い方</b>：開くと「今日」の開催中イベント・ボーナス・締切が出ます。「明日以降」タブで今後の予定を日付順に見られます。カードをタップすると元記事（みんポケ／公式）が開きます。</p>
+    <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
+    <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
+    <p id="version">v12-30b</p>
+  </div>
+</main>
+<footer>
+  情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
+  Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
+</footer>
+<script>
+'use strict';
+var JST_OFFSET = 9 * 3600e3;
+function jstParts(t) { var d = new Date(t + JST_OFFSET); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), dow: d.getUTCDay() }; }
+function jstDayStart(t) { var p = jstParts(t); return Date.UTC(p.y, p.m - 1, p.d) - JST_OFFSET; }
+function fmtDate(t) { var p = jstParts(t); return p.m + '/' + p.d + '（' + '日月火水木金土'[p.dow] + '）'; }
+function fmtTime(t) { var d = new Date(t + JST_OFFSET); return d.getUTCHours() + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
+function fmtDT(t) { return fmtDate(t) + ' ' + fmtTime(t); }
+function remainText(end, now) {
+  var ms = end - now; if (ms <= 0) return '0分';
+  var h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60e3);
+  if (h >= 48) return '約' + Math.floor(h / 24) + '日';
+  if (h >= 1) return h + '時間' + (m ? m + '分' : '');
+  return Math.max(m, 1) + '分';
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var KIND_LABEL = { bonus: 'ボーナス', raid: 'レイド', timed: '時間限定', deadline: '締切あり', event: 'イベント', news: 'お知らせ' };
+function card(item, now) {
+  var start = item.start ? Date.parse(item.start) : null;
+  var end = item.end ? Date.parse(item.end) : null;
+  var tags = '<span class="tag' + (item.source === '公式' ? ' src-official' : '') + '">' + esc(item.source) + '</span>';
+  (item.kinds || []).forEach(function (k) {
+    if (KIND_LABEL[k]) tags += '<span class="tag' + (k === 'bonus' ? ' bonus' : k === 'raid' ? ' raid' : '') + '">' + KIND_LABEL[k] + '</span>';
+  });
+  if (end && end - now > 0 && end - now < 6 * 3600e3) tags += '<span class="tag urgent">まもなく終了</span>';
+  var when = '';
+  if (start && end) when = fmtDT(start) + ' 〜 ' + fmtDT(end);
+  else if (start) when = fmtDT(start) + ' から';
+  else if (end) when = fmtDT(end) + ' まで';
+  else if (item.publishedAt) when = fmtDate(Date.parse(item.publishedAt)) + ' の記事';
+  var remain = '';
+  if (end && end > now && (!start || start <= now)) remain = '<div class="remain">終了まであと' + remainText(end, now) + '</div>';
+  else if (start && start > now) remain = '<div class="remain">開始まであと' + remainText(start, now) + '</div>';
+  return '<a class="card" href="' + esc(item.url) + '" target="_blank" rel="noopener">'
+    + '<div class="meta">' + tags + '</div>'
+    + '<div class="title">' + esc(item.title) + '</div>'
+    + (when ? '<div class="when">' + when + '</div>' : '') + remain + '</a>';
+}
+function section(title, items, now, emptyText) {
+  var html = '<h2>' + title + '</h2>';
+  if (!items.length) return html + '<div class="empty">' + emptyText + '</div>';
+  return html + items.map(function (i) { return card(i, now); }).join('');
+}
+function render(data) {
+  var now = Date.now();
+  var today0 = jstDayStart(now), tomorrow0 = today0 + 86400e3;
+  var p = jstParts(now);
+  document.getElementById('today-date').textContent = p.m + '月' + p.d + '日（' + '日月火水木金土'[p.dow] + '）';
+  var gen = Date.parse(data.generatedAt);
+  document.getElementById('updated').textContent = '最終更新：' + fmtDT(gen) + '（' + remainText(now, gen) + '前）／更新は8〜22時の2時間おき';
+  var bad = Object.keys(data.status || {}).filter(function (k) { return !data.status[k].ok; });
+  if (bad.length) {
+    var w = document.getElementById('warn');
+    w.style.display = 'block';
+    w.textContent = '⚠ ' + bad.join('・') + 'の取得に失敗したため、前回の情報を表示しています。';
+  }
+  var items = (data.items || []).filter(function (i) { return !i.end || Date.parse(i.end) > now; });
+  var S = function (i) { return i.start ? Date.parse(i.start) : null; };
+  var E = function (i) { return i.end ? Date.parse(i.end) : null; };
+  var active = items.filter(function (i) { return S(i) !== null && S(i) <= now && (E(i) === null || E(i) > now); });
+  var startsToday = items.filter(function (i) { return S(i) !== null && S(i) > now && S(i) < tomorrow0; });
+  var endsToday = items.filter(function (i) {
+    return E(i) !== null && E(i) > now && E(i) < tomorrow0
+      && !(S(i) !== null && S(i) >= today0 && (i.kinds || []).includes('timed'));
+  });
+  var bonusToday = items.filter(function (i) {
+    return (i.kinds || []).includes('bonus') && S(i) !== null && S(i) < tomorrow0 && (E(i) === null || E(i) > now);
+  });
+  var raidToday = items.filter(function (i) {
+    return (i.kinds || []).includes('raid') && S(i) !== null && S(i) < tomorrow0 && (E(i) === null || E(i) > now);
+  });
+  var used = new Set([].concat(active, startsToday, endsToday, bonusToday, raidToday).map(function (i) { return i.id; }));
+  var fresh = items.filter(function (i) {
+    return !used.has(i.id) && i.publishedAt && Date.parse(i.publishedAt) >= today0 - 86400e3 && (S(i) === null || S(i) < tomorrow0) && (E(i) === null || E(i) < tomorrow0);
+  });
+  document.getElementById('view-today').innerHTML =
+    section('🎉 開催中', active, now, '開催中のイベント情報はありません')
+    + section('⏰ 今日これから始まる', startsToday, now, '今日始まる予定はありません')
+    + section('🔚 今日締切・終了', endsToday, now, '今日終わるものはありません')
+    + section('🎁 今日のボーナス', bonusToday, now, 'ボーナス情報はありません（元記事で確認）')
+    + section('⚔️ レイド', raidToday, now, 'レイド情報はありません（元記事で確認）')
+    + section('🆕 新着記事', fresh, now, '新着はありません');
+  var later = items.filter(function (i) {
+      return (S(i) !== null && S(i) >= tomorrow0) || (S(i) === null && E(i) !== null && E(i) >= tomorrow0);
+    }).sort(function (a, b) { return (S(a) || E(a)) - (S(b) || E(b)); });
+  var ongoing = active.filter(function (i) { return E(i) !== null && E(i) >= tomorrow0; });
+  var undated = items.filter(function (i) {
+    return S(i) === null && E(i) === null
+      && (i.source === '公式' || (i.publishedAt && Date.parse(i.publishedAt) >= today0 - 3 * 86400e3));
+  });
+  var html = '';
+  if (ongoing.length) html += section('🎉 開催中（明日以降も継続）', ongoing, now, '');
+  var lastDay = '';
+  later.forEach(function (i) {
+    var day = fmtDate(S(i) || E(i));
+    if (day !== lastDay) { html += '<div class="day-head">' + day + '</div>'; lastDay = day; }
+    html += card(i, now);
+  });
+  if (!later.length && !ongoing.length) html += '<div class="empty">明日以降の予定情報はありません</div>';
+  if (undated.length) html += section('📰 日付未定・その他', undated, now, '');
+  document.getElementById('view-later').innerHTML = html;
+}
+function showTab(which) {
+  document.getElementById('view-today').style.display = which === 'today' ? '' : 'none';
+  document.getElementById('view-later').style.display = which === 'later' ? '' : 'none';
+  document.getElementById('tab-today').classList.toggle('active', which === 'today');
+  document.getElementById('tab-later').classList.toggle('active', which === 'later');
+  window.scrollTo(0, 0);
+}
+document.getElementById('tab-today').addEventListener('click', function () { showTab('today'); });
+document.getElementById('tab-later').addEventListener('click', function () { showTab('later'); });
+document.getElementById('manual-btn').addEventListener('click', function () {
+  var m = document.getElementById('manual');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+});
+fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(render)
+  .catch(function (e) {
+    document.getElementById('updated').textContent = 'データの読み込みに失敗しました（' + e.message + '）。時間をおいて開き直してください。';
+    document.getElementById('view-today').innerHTML = '<div class="empty">情報を表示できませんでした。</div>';
+  });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
