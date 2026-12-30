@@ -10,10 +10,15 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#eef4fb;color:#16324f;padding-bottom:40px}
-header{background:linear-gradient(135deg,#1b6ac9,#0d4a94);color:#fff;padding:16px 16px 12px}
-header h1{font-size:20px}
-#today-date{font-size:34px;font-weight:800;line-height:1.2;margin-top:2px}
-#updated{font-size:13px;opacity:.92;margin-top:4px}
+header{background:linear-gradient(135deg,#1b6ac9,#0d4a94);color:#fff;padding:16px 16px 12px;position:relative}
+#refresh-btn{position:absolute;top:14px;right:14px;min-height:44px;padding:10px 16px;font-size:15px;font-weight:800;border:2px solid #fff;border-radius:999px;background:#fff;color:#0d4a94;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#refresh-btn:active{background:#dcebfb}
+#refresh-btn:disabled{opacity:.65;cursor:default}
+#refresh-msg{display:none;background:#e2f2e4;color:#14532d;padding:10px 16px;font-size:14px;line-height:1.6}
+#refresh-msg.error{background:#fde8e8;color:#8f1d1d}
+header h1{font-size:20px;padding-right:132px}
+#today-date{font-size:34px;font-weight:800;line-height:1.2;margin-top:2px;padding-right:124px}
+#updated{font-size:13px;opacity:.92;margin-top:4px;padding-right:124px}
 #warn{display:none;background:#fff3cd;color:#664d03;padding:10px 16px;font-size:14px}
 nav{display:flex;position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 nav button{flex:1;padding:16px 0;font-size:18px;font-weight:700;border:0;background:#fff;color:#5b7a99;cursor:pointer}
@@ -89,9 +94,12 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
 @media (orientation:landscape) and (min-width:900px) and (min-height:600px){
   html,body{height:100%}
   body{display:flex;flex-direction:column;height:100dvh;padding-bottom:0;overflow:hidden}
-  header{flex:0 0 auto;display:flex;align-items:baseline;gap:20px;padding:10px 20px}
+  header{flex:0 0 auto;display:flex;align-items:center;gap:20px;padding:10px 20px}
+  header h1{padding-right:0}
+  #refresh-btn{position:static;margin-left:auto;flex:0 0 auto}
   header h1{font-size:18px;white-space:nowrap}
-  #today-date{font-size:28px;margin-top:0;white-space:nowrap}
+  #today-date{font-size:28px;margin-top:0;white-space:nowrap;padding-right:0}
+  #updated{padding-right:0}
   #updated{margin-top:0}
   #warn{flex:0 0 auto}
   nav{flex:0 0 auto;width:50%}
@@ -109,7 +117,9 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
   <h1>ポケGO 今日の情報</h1>
   <div id="today-date">読み込み中…</div>
   <div id="updated">最終更新を確認中…</div>
+  <button id="refresh-btn" type="button">データ更新</button>
 </header>
+<div id="refresh-msg" role="status"></div>
 <div id="warn"></div>
 <nav>
   <button id="tab-today" class="active">今日</button>
@@ -133,12 +143,13 @@ footer{padding:18px 16px;font-size:12px;color:#5b7a99;line-height:1.7;max-width:
     </ul>
     <p><b>不具合ポップアップ</b>：不具合・障害・補填などの速報が出ている時は、起動時にポップアップでお知らせします。✕か背景タップで閉じられ、同じ速報は次回から出ません（新しい速報が出たらまた出ます）。公式サポートX（@EXPSupportJP）は直接読み取れないため、みんポケと公式ニュースの見出しから検出しています。そのため実際の発生から最大で2時間ほど遅れることがあります。最新状況はポップアップ内のリンクから公式サポートXで確認してください。</p>
     <p><b>更新</b>：日本時間8時から22時まで2時間おきに自動更新します。GitHub Actionsの都合で数分〜数十分遅れることがあります。深夜は更新しません。上の「最終更新」で鮮度を確認してください。</p>
+    <p><b>データ更新ボタン</b>：右上の「データ更新」を押すと、その場でみんポケの最新記事を取りに行って表示を更新します（無料の中継サービスrss2json経由のため、混雑時は失敗したり遅れたりすることがあります。失敗した時は理由が表示され、元の表示はそのまま残ります）。公式ニュースとみんポケカレンダーはブラウザから直接取得できないため、自動更新分のままです。自動更新が主で、このボタンは補助です。</p>
     <p><b>注意</b>：見出しと日付は自動抽出のため、時刻が取れない記事は「新着」に表示されます。レイドアワー（水曜18時）・スポットライトアワー（木曜18時）・マックスマンデー（月曜6〜21時）は毎週定番枠として表示し、対象ポケモンは公式「○月の最新情報」で確認してください。正確な内容は元記事とゲーム内のお知らせで確認してください。非公式の情報ページです。</p>
   </div>
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-30h</p>
+  <p id="version">バージョン v12-30i</p>
 </footer>
   </div>
   <div id="col-right">
@@ -237,11 +248,28 @@ function calCategory(item) {
 function buildCalendarEvents(data) {
   if (data.calendar && data.calendar.length) {
     calState.source = 'みんポケのカレンダー情報';
-    return data.calendar.filter(function (e) { return e.start; }).map(function (e) {
+    var calEvents = data.calendar.filter(function (e) { return e.start; }).map(function (e) {
       return { title: e.title, url: e.url, source: e.source || 'みんポケ', category: calCategory(e),
         categoryLabel: e.categoryLabel || CAL_LABEL[calCategory(e)], start: Date.parse(e.start),
         end: e.end ? Date.parse(e.end) : Date.parse(e.start), allDay: !!e.allDay };
     });
+    if (data.manualRefreshed) {
+      // データ更新直後は、記事から抽出した予定も混ぜる（iCal分と重なるものは除く）
+      (data.items || []).filter(function (i) { return i.start; }).forEach(function (i) {
+        var c = calCategory(i);
+        var st = Date.parse(i.start), en = i.end ? Date.parse(i.end) : st;
+        var dup = calEvents.some(function (e) {
+          var overlap = st < (e.end > e.start ? e.end : e.start + 1) && en > e.start;
+          return (e.url && e.url === i.url && overlap)
+            || (e.start === st && e.end === en && e.category === c)
+            || e.title.includes(i.title) || i.title.includes(e.title);
+        });
+        if (!dup) calEvents.push({ title: i.title, url: i.url, source: i.source, category: c,
+          categoryLabel: CAL_LABEL[c], start: st, end: en, allDay: false });
+      });
+      calState.source = 'みんポケのカレンダー情報＋記事から抽出した予定';
+    }
+    return calEvents;
   }
   calState.source = 'みんポケカレンダーが取れないため、記事から抽出した予定で表示中';
   return (data.items || []).filter(function (i) { return i.start; }).map(function (i) {
@@ -399,12 +427,20 @@ function render(data) {
   var p = jstParts(now);
   document.getElementById('today-date').textContent = p.m + '月' + p.d + '日（' + '日月火水木金土'[p.dow] + '）';
   var gen = Date.parse(data.generatedAt);
-  document.getElementById('updated').textContent = '最終更新：' + fmtDT(gen) + '（' + remainText(now, gen) + '前）／更新は8〜22時の2時間おき';
+  if (data.manualUpdatedAt) {
+    document.getElementById('updated').textContent = '最終更新：今更新（' + fmtTime(Date.parse(data.manualUpdatedAt))
+      + '・みんポケ最新取得）／公式とカレンダーは自動更新分（' + fmtDT(gen) + '時点の生成分を土台）';
+  } else {
+    document.getElementById('updated').textContent = '最終更新：' + fmtDT(gen) + '（' + remainText(now, gen) + '前）／更新は8〜22時の2時間おき';
+  }
   var bad = Object.keys(data.status || {}).filter(function (k) { return !data.status[k].ok; });
+  var w = document.getElementById('warn');
   if (bad.length) {
-    var w = document.getElementById('warn');
     w.style.display = 'block';
     w.textContent = '⚠ ' + bad.join('・') + 'の取得に失敗したため、前回の情報を表示しています。';
+  } else {
+    w.style.display = 'none';
+    w.textContent = '';
   }
   var items = (data.items || []).filter(function (i) { return !i.end || Date.parse(i.end) > now; });
   var S = function (i) { return i.start ? Date.parse(i.start) : null; };
@@ -490,9 +526,397 @@ document.getElementById('manual-btn').addEventListener('click', function () {
   var m = document.getElementById('manual');
   m.style.display = m.style.display === 'block' ? 'none' : 'block';
 });
+
+// ---- データ更新ボタン（みんポケをrss2json経由で取り直す補助機能） ----
+// 公式ニュースとみんポケiCalカレンダーはブラウザから取得できないため、
+// data.json（自動更新分）のものを維持して、みんポケ分だけ最新に差し替える。
+var currentData = null;
+var refreshing = false;
+var MINPOKE_FEEDS = [
+  'https://minpoke.net/feed/',
+  'https://minpoke.net/category/event/feed/',
+  'https://minpoke.net/category/raid/feed/'
+];
+function isoJST(y, mo, d, h, mi) {
+  function p(n) { return String(n).padStart(2, '0'); }
+  return y + '-' + p(mo) + '-' + p(d) + 'T' + p(h || 0) + ':' + p(mi || 0) + ':00+09:00';
+}
+function inferYear(month, day, ref) {
+  var y = ref.getUTCFullYear();
+  var cand = Date.UTC(y, month - 1, day);
+  var refT = Date.UTC(y, ref.getUTCMonth(), ref.getUTCDate());
+  if (cand < refT - 180 * 86400e3) y += 1;
+  if (cand > refT + 180 * 86400e3) y -= 1;
+  return y;
+}
+function validMD(m, d) { return m >= 1 && m <= 12 && d >= 1 && d <= 31; }
+function normNum(s) {
+  return String(s).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); });
+}
+function unescapeHtml(s) {
+  return String(s || '')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(+n); }).trim();
+}
+function stripTagsClient(s) {
+  return unescapeHtml(String(s || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+}
+// fetch-data.mjs の extractDates と同等（見出しから日付・時刻を抽出）
+function extractDatesClient(title, ref, pubRef) {
+  var t = normNum(title);
+  var start = null, end = null, m;
+  m = t.match(/(\d{1,2})[\/月](\d{1,2})日?\s*(?:[（(][日月火水木金土][）)])?\s*(\d{1,2})(?::(\d{2})|時)(?:(\d{2})分)?\s*(まで|から)/);
+  if (m && validMD(+m[1], +m[2])) {
+    var iso = isoJST(inferYear(+m[1], +m[2], ref), +m[1], +m[2], +m[3], +(m[4] || m[5] || 0));
+    if (m[6] === 'まで') end = iso; else start = iso;
+    return { start: start, end: end };
+  }
+  m = t.match(/(\d{1,2})[\/月](\d{1,2})日?\s*[〜~～\-–]\s*(?:(\d{1,2})[\/月])?(\d{1,2})日?/);
+  if (m && validMD(+m[1], +m[2])) {
+    var sm = +m[1], sd = +m[2], em = m[3] ? +m[3] : sm, ed = +m[4];
+    if (validMD(em, ed)) {
+      start = isoJST(inferYear(sm, sd, ref), sm, sd);
+      var ey = inferYear(em, ed, ref);
+      if (Date.parse(isoJST(ey, em, ed)) < Date.parse(start)) ey += 1;
+      end = isoJST(ey, em, ed, 23, 59);
+    }
+  }
+  if (!start && !end) {
+    m = t.match(/(\d{1,2})[\/月](\d{1,2})日?(?:\s*[（(][日月火水木金土][）)])?\s*(?:は|から|に|の|〜|~|まで|】)/);
+    if (m && validMD(+m[1], +m[2])) start = isoJST(inferYear(+m[1], +m[2], ref), +m[1], +m[2]);
+  }
+  if (!start && !end && pubRef) {
+    m = t.match(/(今日|本日|明日)[^。]{0,30}?(\d{1,2})(?::(\d{2})|時)\s*[〜~～]\s*(\d{1,2})(?::(\d{2})|時)/)
+      || t.match(/(今日|本日|明日)\s*(\d{1,2})(?::(\d{2})|時)/);
+    if (m) {
+      var d = new Date(Date.UTC(pubRef.getUTCFullYear(), pubRef.getUTCMonth(), pubRef.getUTCDate() + (m[1] === '明日' ? 1 : 0)));
+      start = isoJST(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), +m[2], +(m[3] || 0));
+      if (m[4]) end = isoJST(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), +m[4], +(m[5] || 0));
+    }
+  }
+  var tm = t.match(/(\d{1,2})(?::(\d{2})|時)\s*[〜~～\-–]\s*(\d{1,2})(?::(\d{2})|時)/);
+  var until = t.match(/(\d{1,2})(?::(\d{2})|時)(?:(\d{2})分)?\s*まで/);
+  if (start && tm) {
+    var d1 = start.slice(0, 10).split('-').map(Number);
+    start = isoJST(d1[0], d1[1], d1[2], +tm[1], +(tm[2] || 0));
+    end = isoJST(d1[0], d1[1], d1[2], +tm[3], +(tm[4] || 0));
+  } else if (end && until) {
+    var d2 = end.slice(0, 10).split('-').map(Number);
+    end = isoJST(d2[0], d2[1], d2[2], +until[1], +(until[2] || until[3] || 0));
+  } else if (start && until && !end) {
+    var d3 = start.slice(0, 10).split('-').map(Number);
+    end = isoJST(d3[0], d3[1], d3[2], +until[1], +(until[2] || until[3] || 0));
+    if (Date.parse(end) <= Date.parse(start)) start = isoJST(d3[0], d3[1], d3[2]);
+  }
+  return { start: start, end: end };
+}
+function classifyClient(title, categories) {
+  categories = categories || [];
+  var kinds = [];
+  if (/ボーナス|倍|上限なし|上限がなく|XP|ほしのすな|アメ/.test(title)) kinds.push('bonus');
+  if (/レイド/.test(title)) kinds.push('raid');
+  if (/アワー|コミュニティ・デイ|コミュデイ|ふかの日|マックスマンデー|レイドデイ|バトルデイ|マックスバトルデイ/.test(title)) kinds.push('timed');
+  if (/まで|期限|受け取|最終日|終了/.test(title)) kinds.push('deadline');
+  if (categories.includes('イベント') || /イベント|開催|登場/.test(title)) kinds.push('event');
+  return kinds.length ? kinds : ['news'];
+}
+// fetch-data.mjs の extractSubItems と同等（本文から根拠の強い日時だけサブ項目化）
+function extractSubItemsClient(text, ref, base) {
+  var t = normNum(text);
+  var subs = [], seen = new Set();
+  function push(label, start, end, kinds) {
+    var key = label + '|' + start + '|' + end;
+    if (seen.has(key)) return;
+    seen.add(key);
+    var refT = Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate());
+    var sT = start ? Date.parse(start) : Date.parse(end);
+    if (sT < refT - 86400e3 || sT > refT + 60 * 86400e3) return;
+    subs.push({ id: base.id + '-sub-' + subs.length, title: label, url: base.url, source: base.source,
+      publishedAt: base.publishedAt, start: start, end: end, kinds: kinds, categories: base.categories || [] });
+  }
+  var D = '(\\d{1,2})月(\\d{1,2})日(?:\\s*[（(][日月火水木金土][）)])?';
+  var T = '(\\d{1,2}):(\\d{2})';
+  var m;
+  var re1 = new RegExp('(レイドアワー|スポットライトアワー|マックスマンデー|コミュニティ・デイ(?:（復刻）)?)[^。●]{0,30}?' + D + '\\s*' + T + '\\s*[〜~～]\\s*' + T, 'g');
+  while ((m = re1.exec(t))) {
+    if (!validMD(+m[2], +m[3])) continue;
+    var y1 = inferYear(+m[2], +m[3], ref);
+    push(m[1], isoJST(y1, +m[2], +m[3], +m[4], +m[5]), isoJST(y1, +m[2], +m[3], +m[6], +m[7]),
+      m[1] === 'レイドアワー' ? ['raid', 'timed'] : ['timed', 'bonus']);
+  }
+  var re2 = new RegExp(D + '\\s*' + T + '\\s*[〜~～]\\s*' + T + '[^。]{0,20}?(レイドアワー|スポットライトアワー|コミュニティ・デイ(?:（復刻）)?)', 'g');
+  while ((m = re2.exec(t))) {
+    if (!validMD(+m[1], +m[2])) continue;
+    var y2 = inferYear(+m[1], +m[2], ref);
+    push(m[7], isoJST(y2, +m[1], +m[2], +m[3], +m[4]), isoJST(y2, +m[1], +m[2], +m[5], +m[6]),
+      m[7] === 'レイドアワー' ? ['raid', 'timed'] : ['timed', 'bonus']);
+  }
+  var re3 = new RegExp('(?:期限は|期限切れ|受け取[^。]{0,15}?期限)[^。]{0,30}?(?:20\\d\\d年)?' + D + '\\s*' + T, 'g');
+  while ((m = re3.exec(t))) {
+    if (!validMD(+m[1], +m[2])) continue;
+    push('リワード受け取り期限', null, isoJST(inferYear(+m[1], +m[2], ref), +m[1], +m[2], +m[3], +m[4]), ['deadline']);
+  }
+  var re4 = new RegExp('(?:20\\d\\d年)?' + D + '\\s*' + T + '\\s*(?:で期限切れ|が期限|まで[^。]{0,10}?受け取)', 'g');
+  while ((m = re4.exec(t))) {
+    if (!validMD(+m[1], +m[2])) continue;
+    push('リワード受け取り期限', null, isoJST(inferYear(+m[1], +m[2], ref), +m[1], +m[2], +m[3], +m[4]), ['deadline']);
+  }
+  var re5 = new RegExp('(?:20\\d\\d年)?' + D + '\\s*' + T + '\\s*から[^。]{0,40}?キラ', 'g');
+  while ((m = re5.exec(t))) {
+    if (!validMD(+m[1], +m[2])) continue;
+    push('キラ確定交換の上限変更', isoJST(inferYear(+m[1], +m[2], ref), +m[1], +m[2], +m[3], +m[4]), null, ['bonus']);
+  }
+  var re6 = new RegExp('(伝説レイド|メガレイド|シャドウレイド)[^。●]{0,20}?' + D + '\\s*[〜~～から]\\s*(?:(\\d{1,2})月)?(\\d{1,2})日', 'g');
+  while ((m = re6.exec(t))) {
+    if (!validMD(+m[2], +m[3])) continue;
+    var em = m[4] ? +m[4] : +m[2];
+    if (!validMD(em, +m[5])) continue;
+    var sy = inferYear(+m[2], +m[3], ref);
+    var ey = inferYear(em, +m[5], ref);
+    if (Date.parse(isoJST(ey, em, +m[5])) < Date.parse(isoJST(sy, +m[2], +m[3]))) ey += 1;
+    push(m[1], isoJST(sy, +m[2], +m[3]), isoJST(ey, em, +m[5], 23, 59), ['raid']);
+  }
+  return subs;
+}
+function weeklyItemsClient(ref, items) {
+  var mon = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  function monthlyUrl(y, mo) {
+    var hit = items.find(function (i) { return i.url && i.url.includes('monthly-content-update-' + mon[mo - 1] + y); });
+    return hit ? hit.url : 'https://pokemongo.com/ja/news';
+  }
+  var defs = [
+    { dow: 3, label: 'レイドアワー（毎週水曜・対象は公式で確認）', sh: 18, eh: 19, kinds: ['raid', 'timed'], key: 'レイドアワー' },
+    { dow: 4, label: 'スポットライトアワー（毎週木曜・対象とボーナスは公式で確認）', sh: 18, eh: 19, kinds: ['timed', 'bonus'], key: 'スポットライトアワー' },
+    { dow: 1, label: 'マックスマンデー（毎週月曜・対象は公式で確認）', sh: 6, eh: 21, kinds: ['timed'], key: 'マックスマンデー' }
+  ];
+  var out = [];
+  for (var add = 0; add < 14; add++) {
+    var d = new Date(Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate() + add));
+    defs.forEach(function (def) {
+      if (d.getUTCDay() !== def.dow) return;
+      var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate();
+      var start = isoJST(y, mo, da, def.sh), end = isoJST(y, mo, da, def.eh);
+      var specific = items.some(function (i) {
+        return i.start && i.start.slice(0, 10) === start.slice(0, 10) && i.title.includes(def.key);
+      });
+      if (specific) return;
+      out.push({ id: 'weekly-' + def.key + '-' + start.slice(0, 10), title: def.label, url: monthlyUrl(y, mo),
+        source: '公式', publishedAt: null, start: start, end: end, kinds: def.kinds, categories: ['毎週定番'] });
+    });
+  }
+  return out;
+}
+var ALERT_KEYWORDS = /不具合|障害|補填|使えない|使用できない|ログインできない|接続できない|一時的に|確認中|解消|復旧/;
+var ALERT_EXCLUDE = /不具合なし|障害なし|問題なし/;
+function buildAlertClient(items, prevAlert, nowMs) {
+  nowMs = nowMs || Date.now();
+  var limit = nowMs - 48 * 3600e3;
+  var prevById = {};
+  ((prevAlert && prevAlert.items) || []).forEach(function (a) { prevById[a.id] = a; });
+  var found = [];
+  (items || []).forEach(function (i) {
+    if (!i || !i.title || i.id.includes('-sub-') || i.id.startsWith('weekly-')) return;
+    if (!ALERT_KEYWORDS.test(i.title) || ALERT_EXCLUDE.test(i.title)) return;
+    var prevItem = prevById[i.id];
+    var at = i.publishedAt ? Date.parse(i.publishedAt)
+      : (prevItem && prevItem.at ? Date.parse(prevItem.at) : nowMs);
+    if (!isFinite(at) || at < limit || at > nowMs + 3600e3) return;
+    found.push({ id: i.id, title: i.title, url: i.url, source: i.source,
+      at: new Date(at).toISOString(),
+      resolved: /解消|復旧|正常化/.test(i.title) && !/未解消|解消して(い)?ない/.test(i.title) });
+  });
+  if (!found.length) return null;
+  found.sort(function (a, b) { return Date.parse(b.at) - Date.parse(a.at); });
+  var top = found.slice(0, 5);
+  return { id: top.map(function (a) { return a.id; }).join('+'),
+    detectedAt: new Date(nowMs).toISOString(), items: top };
+}
+function parseRss2jsonItems(json, ref, byUrl) {
+  if (!json || json.status !== 'ok' || !Array.isArray(json.items)) {
+    throw new Error('rss2jsonがエラーを返しました' + (json && json.message ? '（' + json.message + '）' : ''));
+  }
+  json.items.forEach(function (entry) {
+    var title = unescapeHtml(entry.title || '');
+    var url = entry.link || entry.guid || '';
+    if (!title || !url || byUrl.has(url)) return;
+    var categories = Array.isArray(entry.categories) ? entry.categories : [];
+    if (categories.includes('占い')) return;
+    if (categories.includes('おもしろまとめ') && !categories.includes('イベント')) return;
+    var publishedAt = null;
+    if (entry.pubDate) {
+      // rss2jsonのpubDateは "YYYY-MM-DD HH:mm:ss"（UTC）形式
+      var pd = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(entry.pubDate)
+        ? Date.parse(entry.pubDate.replace(' ', 'T') + 'Z') : Date.parse(entry.pubDate);
+      if (isFinite(pd)) publishedAt = new Date(pd).toISOString();
+    }
+    var pubRef = publishedAt ? new Date(Date.parse(publishedAt) + JST_OFFSET) : null;
+    var dates = extractDatesClient(title, ref, pubRef);
+    var idm = url.match(/\/(\d+)\/?$/);
+    var item = { id: 'minpoke-' + (idm ? idm[1] : title.slice(0, 20)), title: title, url: url,
+      source: 'みんポケ', publishedAt: publishedAt, start: dates.start, end: dates.end,
+      kinds: classifyClient(title, categories), categories: categories };
+    byUrl.set(url, item);
+    var content = entry.content || entry.description || '';
+    if (content) {
+      extractSubItemsClient(stripTagsClient(content), ref, item).forEach(function (sub) {
+        byUrl.set(sub.id, sub);
+      });
+    }
+  });
+}
+function fetchWithTimeout(url, ms) {
+  var opts = { cache: 'no-store' };
+  var timer = null;
+  if (typeof AbortController !== 'undefined') {
+    var ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, ms || 20000);
+  }
+  return fetch(url, opts).then(function (r) {
+    if (timer) clearTimeout(timer);
+    return r;
+  }, function (e) {
+    if (timer) clearTimeout(timer);
+    throw e;
+  });
+}
+function mergeRefreshedData(base, minpokeItems) {
+  var ref = new Date(Date.now() + JST_OFFSET);
+  var officialKept = (base.items || []).filter(function (i) {
+    return i.source === '公式' && !i.id.startsWith('weekly-');
+  });
+  var items = minpokeItems.concat(officialKept);
+  items = items.concat(weeklyItemsClient(ref, items));
+  var dedup = new Map();
+  items.forEach(function (i) {
+    var key = [i.source, i.title, i.start, i.end].join('|');
+    if (!dedup.has(key)) dedup.set(key, i);
+  });
+  items = Array.from(dedup.values());
+  var nonSub = items.filter(function (i) { return !i.id.includes('-sub-'); });
+  var subSeen = new Map();
+  items = items.filter(function (i) {
+    if (!i.id.includes('-sub-')) return true;
+    var dupTitle = nonSub.some(function (n) {
+      return n.id !== i.id && n.end === i.end && i.end && /受け取|期限/.test(n.title) && /期限/.test(i.title);
+    });
+    var dupSlot = nonSub.some(function (n) {
+      return n.start === i.start && n.end === i.end && i.start
+        && n.title.includes(i.title.replace(/（復刻）/, ''));
+    });
+    if (dupTitle || dupSlot) return false;
+    var key = [i.title, i.start, i.end].join('|');
+    var prevSub = subSeen.get(key);
+    if (prevSub) {
+      if (prevSub.source !== '公式' && i.source === '公式') { subSeen.set(key, i); return true; }
+      return false;
+    }
+    subSeen.set(key, i);
+    return true;
+  }).filter(function (i) {
+    if (!i.id.includes('-sub-')) return true;
+    return subSeen.get([i.title, i.start, i.end].join('|')) === i;
+  });
+  var cutoff = Date.now() - 3 * 86400e3;
+  items = items.filter(function (i) {
+    if (i.end && Date.parse(i.end) <= cutoff) return false;
+    if (i.start && !i.end && Date.parse(i.start) <= cutoff) return false;
+    if (!i.start && !i.end && i.publishedAt && Date.parse(i.publishedAt) < Date.now() - 14 * 86400e3) return false;
+    return true;
+  });
+  items.sort(function (a, b) {
+    return String(a.start || a.publishedAt || '9999').localeCompare(String(b.start || b.publishedAt || '9999'));
+  });
+  var status = {};
+  Object.keys(base.status || {}).forEach(function (k) { status[k] = base.status[k]; });
+  status['みんポケ'] = { ok: true, count: minpokeItems.length };
+  var alert = buildAlertClient(items, base.alert || null);
+  status['不具合速報'] = { ok: true, count: alert ? alert.items.length : 0 };
+  return {
+    generatedAt: base.generatedAt,
+    generatedAtJST: base.generatedAtJST,
+    manualUpdatedAt: new Date().toISOString(),
+    manualRefreshed: true,
+    status: status,
+    items: items,
+    calendar: base.calendar || [],
+    alert: alert
+  };
+}
+function setRefreshMsg(text, isError) {
+  var el = document.getElementById('refresh-msg');
+  if (!text) { el.style.display = 'none'; el.textContent = ''; return; }
+  el.style.display = 'block';
+  el.className = isError ? 'error' : '';
+  el.textContent = text;
+}
+function refreshData() {
+  if (refreshing) return;
+  refreshing = true;
+  var btn = document.getElementById('refresh-btn');
+  btn.disabled = true;
+  btn.textContent = '更新中…';
+  setRefreshMsg('');
+  var base = currentData;
+  var dataError = null;
+  fetchWithTimeout('data.json?t=' + Date.now(), 20000)
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) { base = data; })
+    .catch(function (e) { dataError = e; })
+    .then(function () {
+      var ref = new Date(Date.now() + JST_OFFSET);
+      var byUrl = new Map();
+      var okFeeds = 0, lastErr = null;
+      var jobs = MINPOKE_FEEDS.map(function (feed) {
+        var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed);
+        return fetchWithTimeout(url, 20000)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (json) { parseRss2jsonItems(json, ref, byUrl); okFeeds++; })
+          .catch(function (e) { lastErr = e; });
+      });
+      return Promise.all(jobs).then(function () {
+        return { byUrl: byUrl, okFeeds: okFeeds, lastErr: lastErr };
+      });
+    })
+    .then(function (res) {
+      if (!res.okFeeds || !res.byUrl.size) {
+        var reason = res.lastErr ? res.lastErr.message : '記事が取得できませんでした';
+        if (base && base !== currentData) {
+          // data.jsonだけは新しくなったので反映し、みんポケ失敗を伝える
+          currentData = base;
+          render(base);
+          setRefreshMsg('⚠ みんポケの取得に失敗しました（' + reason + '）。自動更新分のデータだけ表示しています。時間をおいて再度お試しください。', true);
+        } else {
+          setRefreshMsg('⚠ データ更新に失敗しました（' + reason + '）。表示はそのままです。時間をおいて再度お試しください。', true);
+        }
+        return;
+      }
+      if (!base) throw new Error('元のデータが読み込めていません');
+      var merged = mergeRefreshedData(base, Array.from(res.byUrl.values()));
+      currentData = merged;
+      render(merged);
+      var notes = [];
+      if (res.okFeeds < MINPOKE_FEEDS.length) notes.push('みんポケの一部フィード取得失敗');
+      if (dataError) notes.push('自動更新分の再取得失敗（前回分を使用）');
+      setRefreshMsg('✅ みんポケの最新情報を取り込みました（' + res.byUrl.size + '件）。公式とカレンダーは自動更新分のままです。'
+        + (notes.length ? '※' + notes.join('／') : ''), false);
+    })
+    .catch(function (e) {
+      setRefreshMsg('⚠ データ更新に失敗しました（' + e.message + '）。表示はそのままです。', true);
+    })
+    .then(function () {
+      refreshing = false;
+      btn.disabled = false;
+      btn.textContent = 'データ更新';
+    });
+}
+document.getElementById('refresh-btn').addEventListener('click', refreshData);
+
 fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
   .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(render)
+  .then(function (data) { currentData = data; render(data); })
   .catch(function (e) {
     document.getElementById('updated').textContent = 'データの読み込みに失敗しました（' + e.message + '）。時間をおいて開き直してください。';
     document.getElementById('view-today').innerHTML = '<div class="empty">情報を表示できませんでした。</div>';
