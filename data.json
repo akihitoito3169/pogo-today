@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T11:01:40.789Z",
-  "generatedAtJST": "2026-12-31T20:01:40.789+09:00",
+  "generatedAt": "2026-12-31T18:49:40.781Z",
+  "generatedAtJST": "2027-01-01T03:49:40.781+09:00",
   "status": {
     "みんポケ": {
       "ok": true,
@@ -8,11 +8,11 @@
     },
     "公式": {
       "ok": true,
-      "count": 21
+      "count": 19
     },
     "みんポケカレンダー": {
       "ok": true,
-      "count": 62,
+      "count": 61,
       "okSources": 4,
       "details": {
         "イベント": {
@@ -21,7 +21,7 @@
         },
         "平日アワー": {
           "ok": true,
-          "count": 16
+          "count": 15
         },
         "レイド": {
           "ok": true,
@@ -476,6 +476,22 @@
       ]
     },
     {
+      "id": "weekly-スポットライトアワー-2027-01-14",
+      "title": "スポットライトアワー（毎週木曜・対象とボーナスは公式で確認）",
+      "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
+      "source": "公式",
+      "publishedAt": null,
+      "start": "2027-01-14T18:00:00+09:00",
+      "end": "2027-01-14T19:00:00+09:00",
+      "kinds": [
+        "timed",
+        "bonus"
+      ],
+      "categories": [
+        "毎週定番"
+      ]
+    },
+    {
       "id": "official-communityday-january-2027-charcadet",
       "title": "2027年1月の「コミュニティ・デイ」：「カルボウ」",
       "url": "https://pokemongo.com/ja/news/communityday-january-2027-charcadet",
@@ -649,35 +665,9 @@
       "categories": []
     },
     {
-      "id": "official-winter-holiday-2026-sub-0",
-      "title": "リワード受け取り期限",
-      "url": "https://pokemongo.com/ja/news/winter-holiday-2026",
-      "source": "公式",
-      "publishedAt": null,
-      "start": null,
-      "end": "2026-12-30T20:00:00+09:00",
-      "kinds": [
-        "deadline"
-      ],
-      "categories": []
-    },
-    {
       "id": "official-live-events-ticketing-improvements-2026",
       "title": "「Pokémon GO Tour：アローラ地方」に向けて、チケット購入の方法が新しくなりました！",
       "url": "https://pokemongo.com/ja/news/live-events-ticketing-improvements-2026",
-      "source": "公式",
-      "publishedAt": null,
-      "start": null,
-      "end": null,
-      "kinds": [
-        "news"
-      ],
-      "categories": []
-    },
-    {
-      "id": "official-monthly-content-update-dec2026",
-      "title": "12月の最新情報",
-      "url": "https://pokemongo.com/ja/news/monthly-content-update-dec2026",
       "source": "公式",
       "publishedAt": null,
       "start": null,
@@ -764,17 +754,6 @@
       "categoryLabel": "GBL",
       "start": "2026-12-23T06:00:00+09:00",
       "end": "2026-12-30T05:59:00+09:00",
-      "allDay": false
-    },
-    {
-      "id": "ical-hour-26849",
-      "title": "デリバード（捕獲時XP2倍） / スポットライトアワー",
-      "url": "https://9db.jp/pokemongo/data/26849",
-      "source": "みんポケ",
-      "category": "hour",
-      "categoryLabel": "平日アワー",
-      "start": "2026-12-24T18:00:00+09:00",
-      "end": "2026-12-24T19:00:00+09:00",
       "allDay": false
     },
     {
