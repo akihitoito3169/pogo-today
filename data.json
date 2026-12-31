@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T21:20:46.286Z",
-  "generatedAtJST": "2026-12-31T06:20:46.286+09:00",
+  "generatedAt": "2026-12-31T01:44:08.332Z",
+  "generatedAtJST": "2026-12-31T10:44:08.332+09:00",
   "status": {
     "みんポケ": {
       "ok": true,
-      "count": 26
+      "count": 24
     },
     "公式": {
       "ok": true,
@@ -151,42 +151,6 @@
       ]
     },
     {
-      "id": "minpoke-68319",
-      "title": "【リモート交換】何をタグに置いてる？「現地背景なら需要ある」色じゃない神宮ピカチュウで色伝説も…伝説・地域限定は「置いてあると嬉しい」(12/28更新)",
-      "url": "https://minpoke.net/68319/",
-      "source": "みんポケ",
-      "publishedAt": "2026-12-28T09:30:00.000Z",
-      "start": null,
-      "end": null,
-      "kinds": [
-        "event"
-      ],
-      "categories": [
-        "イベント",
-        "キラポケモン",
-        "リモート交換",
-        "交換"
-      ]
-    },
-    {
-      "id": "minpoke-69130",
-      "title": "【12/30 20時まで】ウィンターイベントのGOパス、リワード受け取った？12月のGOパスは1/5まで、最後はキュレム…1/2・3はポイント上限なし",
-      "url": "https://minpoke.net/69130/",
-      "source": "みんポケ",
-      "publishedAt": "2026-12-28T23:00:00.000Z",
-      "start": null,
-      "end": "2026-12-30T20:00:00+09:00",
-      "kinds": [
-        "bonus",
-        "deadline",
-        "event"
-      ],
-      "categories": [
-        "イベント",
-        "GOパス"
-      ]
-    },
-    {
       "id": "minpoke-68293",
       "title": "【速報】お正月イベントは12/29〜1/4！3つのコースから選ぶタイムチャレンジ、色違いケーシィ・エイパム・アシマリ、キラ確定の交換が55匹に(12/29更新)",
       "url": "https://minpoke.net/68293/",
@@ -219,22 +183,6 @@
         "イベント",
         "GO Tour",
         "ヨワシ"
-      ]
-    },
-    {
-      "id": "minpoke-69132",
-      "title": "【年末年始】ポケGOはイベント少なめ？「今年の正月イベントはショボいな」「親族集まってゆっくりしてほしいという運営の優しさか」…今日10時からお正月イベント",
-      "url": "https://minpoke.net/69132/",
-      "source": "みんポケ",
-      "publishedAt": "2026-12-29T03:00:00.000Z",
-      "start": "2026-12-29T10:00:00+09:00",
-      "end": null,
-      "kinds": [
-        "event"
-      ],
-      "categories": [
-        "イベント",
-        "お正月"
       ]
     },
     {
@@ -324,34 +272,57 @@
       ]
     },
     {
-      "id": "weekly-スポットライトアワー-2026-12-31",
-      "title": "スポットライトアワー（毎週木曜・対象とボーナスは公式で確認）",
-      "url": "https://pokemongo.com/ja/news/monthly-content-update-dec2026",
-      "source": "公式",
-      "publishedAt": null,
-      "start": "2026-12-31T18:00:00+09:00",
-      "end": "2026-12-31T19:00:00+09:00",
-      "kinds": [
-        "timed",
-        "bonus"
-      ],
-      "categories": [
-        "毎週定番"
-      ]
-    },
-    {
-      "id": "minpoke-69156",
-      "title": "【ポケカ】手ぶらでOKの「はじめてポケカ体験会」、1月は全国100店！愛知は45店、1/2(土)からやっているお店も…親子で始めるなら",
-      "url": "https://minpoke.net/69156/",
+      "id": "minpoke-69209",
+      "title": "【2027年はひつじ年】干支のポケモンは？「ひつじポケモン」はウールー・バイウールー、もこもこのメリープも…元日0時にジムに置く人も",
+      "url": "https://minpoke.net/69209/",
       "source": "みんポケ",
-      "publishedAt": "2026-12-30T01:00:00.000Z",
-      "start": "2027-01-02T00:00:00+09:00",
+      "publishedAt": "2026-12-30T23:00:00.000Z",
+      "start": null,
       "end": null,
       "kinds": [
         "news"
       ],
       "categories": [
-        "ポケモンカード"
+        "ポケモン全般",
+        "ウールー",
+        "お正月",
+        "メリープ"
+      ]
+    },
+    {
+      "id": "minpoke-69178",
+      "title": "【ポケカ】お年玉で初めて買うなら？「とりあえず集めたい」は拡張パック、「すぐ遊びたい」は構築デッキ…公式の「はじめよう！ポケモンカード」より",
+      "url": "https://minpoke.net/69178/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-31T01:00:00.000Z",
+      "start": null,
+      "end": null,
+      "kinds": [
+        "news"
+      ],
+      "categories": [
+        "ポケモンカード",
+        "親子"
+      ]
+    },
+    {
+      "id": "minpoke-69241",
+      "title": "【今日18時】スポットライトアワーはプラスル・マイナン！つかまえたときのアメ2倍、大みそかの夕方に1時間",
+      "url": "https://minpoke.net/69241/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-30T22:30:00.000Z",
+      "start": "2026-12-31T18:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "bonus",
+        "timed",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "スポットライトアワー",
+        "プラスル",
+        "マイナン"
       ]
     },
     {
@@ -388,6 +359,25 @@
       "categories": []
     },
     {
+      "id": "minpoke-69248",
+      "title": "【ダイマックスコイキング】1月3日まで！「コイキングは神」「コスパタイパ最高」…田舎は「1.2匹程度しか埋まってない」",
+      "url": "https://minpoke.net/69248/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-31T01:30:00.000Z",
+      "start": "2027-01-03T00:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "deadline",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "コイキング",
+        "ダイマックス",
+        "マックスバトル"
+      ]
+    },
+    {
       "id": "weekly-マックスマンデー-2027-01-04",
       "title": "マックスマンデー（毎週月曜・対象は公式で確認）",
       "url": "https://pokemongo.com/ja/news/monthly-content-update-jan2027",
@@ -400,6 +390,26 @@
       ],
       "categories": [
         "毎週定番"
+      ]
+    },
+    {
+      "id": "minpoke-69224",
+      "title": "【メガタイレーツ】1/5までのメガレイドはタイレーツ！「タイレーツ出過ぎ笑えない」「メガが全くいない」…場所によって差が大きすぎる",
+      "url": "https://minpoke.net/69224/",
+      "source": "みんポケ",
+      "publishedAt": "2026-12-31T00:30:00.000Z",
+      "start": "2027-01-05T00:00:00+09:00",
+      "end": null,
+      "kinds": [
+        "raid",
+        "deadline",
+        "event"
+      ],
+      "categories": [
+        "イベント",
+        "レイドバトル",
+        "タイレーツ",
+        "メガシンカ"
       ]
     },
     {
@@ -679,6 +689,19 @@
       "publishedAt": null,
       "start": null,
       "end": "2027-01-04T20:00:00+09:00",
+      "kinds": [
+        "deadline"
+      ],
+      "categories": []
+    },
+    {
+      "id": "official-winter-holiday-2026-sub-0",
+      "title": "リワード受け取り期限",
+      "url": "https://pokemongo.com/ja/news/winter-holiday-2026",
+      "source": "公式",
+      "publishedAt": null,
+      "start": null,
+      "end": "2026-12-30T20:00:00+09:00",
       "kinds": [
         "deadline"
       ],
