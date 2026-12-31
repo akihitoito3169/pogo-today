@@ -155,7 +155,7 @@ main{padding-top:8px}
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-31g</p>
+  <p id="version">バージョン v1-1a</p>
 </footer>
   </div>
   <div id="col-right">
@@ -240,7 +240,7 @@ function section(title, items, now, emptyText) {
   return html + items.map(function (i) { return card(i, now); }).join('');
 }
 var CAL_LABEL = { event: 'イベント', raid: 'レイド', hour: '平日アワー', showcase: 'おひろめ', gbl: 'GBL', other: 'その他' };
-var calState = { events: [], year: null, month: null, selected: null, source: '' };
+var calState = { events: [], year: null, month: null, selected: null, source: '', todaySeen: null };
 function calCategory(item) {
   if (item.category && CAL_LABEL[item.category]) return item.category;
   var k = item.kinds || [];
@@ -324,7 +324,13 @@ function renderCalendar() {
   if (calState.year === null) {
     var p0 = jstParts(now);
     calState.year = p0.y; calState.month = p0.m; calState.selected = today0;
+  } else if (calState.todaySeen !== null && calState.todaySeen !== today0
+      && calState.selected === calState.todaySeen) {
+    // ページを開いたまま日付が変わったら、表示月と選択日を今日へ進める
+    var p1 = jstParts(now);
+    calState.year = p1.y; calState.month = p1.m; calState.selected = today0;
   }
+  calState.todaySeen = today0;
   var y = calState.year, m = calState.month;
   document.getElementById('cal-title').textContent = y + '年' + m + '月';
   document.getElementById('cal-note').textContent = calState.source + '（' + calState.events.length + '件）。日をタップすると予定一覧が出ます。';
@@ -853,12 +859,15 @@ function mergeRefreshedData(base, minpokeItems) {
     alert: alert
   };
 }
+var refreshMsgTimer = null;
 function setRefreshMsg(text, isError) {
   var el = document.getElementById('refresh-msg');
+  if (refreshMsgTimer) { clearTimeout(refreshMsgTimer); refreshMsgTimer = null; }
   if (!text) { el.style.display = 'none'; el.textContent = ''; return; }
   el.style.display = 'block';
   el.className = isError ? 'error' : '';
   el.textContent = text;
+  if (!isError) refreshMsgTimer = setTimeout(function () { setRefreshMsg(''); }, 8000);
 }
 function refreshData() {
   if (refreshing) return;
