@@ -49,20 +49,28 @@ footer{padding:18px 16px;font-size:12px;color:#6b7280;line-height:1.7;max-width:
 #version{margin-top:10px;font-size:14px;font-weight:700;color:#55556b}
 #manual{display:none;background:#fff;border-radius:14px;padding:16px;font-size:15px;line-height:1.8;margin-bottom:12px}
 #manual-btn{width:100%;padding:14px;font-size:16px;font-weight:700;border:2px solid #2a75bb;border-radius:14px;background:#fff;color:#1d4e89;cursor:pointer;margin-top:16px}
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
-.cal-head button{padding:10px 16px;font-size:16px;font-weight:700;border:2px solid #2a75bb;border-radius:12px;background:#fff;color:#1d4e89;cursor:pointer}
-#cal-title{font-size:20px;font-weight:800;color:#b71c1c}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
+.cal-head button{padding:7px 14px;font-size:15px;font-weight:700;border:2px solid #2a75bb;border-radius:12px;background:#fff;color:#1d4e89;cursor:pointer}
+#cal-title{font-size:19px;font-weight:800;color:#b71c1c}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.cal-dow{text-align:center;font-size:13px;font-weight:700;color:#6b7280;padding:4px 0}
+body.cal-mode header{padding:8px 16px 7px}
+body.cal-mode header h1{font-size:16px}
+body.cal-mode .ball{width:26px;height:26px}
+body.cal-mode #today-date{font-size:23px;display:inline-block;margin-right:10px}
+body.cal-mode #updated{display:inline-block;font-size:12px}
+body.cal-mode #refresh-btn{top:8px;min-height:36px;padding:6px 12px;font-size:14px}
+body.cal-mode nav button{padding:10px 0;font-size:17px}
+body.cal-mode main{padding-top:8px}
+.cal-dow{text-align:center;font-size:12px;font-weight:700;color:#6b7280;padding:2px 0}
 .cal-dow.sun{color:#c62828}.cal-dow.sat{color:#2a75bb}
-.cal-cell{min-width:0;min-height:58px;background:#fff;border:2px solid transparent;border-radius:10px;padding:3px;cursor:pointer;text-align:left;font:inherit;color:inherit;overflow:hidden}
+.cal-cell{min-width:0;min-height:60px;background:#fff;border:2px solid transparent;border-radius:9px;padding:2px 3px;cursor:pointer;text-align:left;font:inherit;color:inherit;overflow:hidden}
 .cal-cell.other{opacity:.38}
 .cal-cell.today{border-color:#ffcb05;background:#fff8e1}
 .cal-cell.selected{border-color:#2a75bb;background:#dbeafe}
-.cal-num{font-size:14px;font-weight:800;line-height:1.2}
+.cal-num{font-size:13px;font-weight:800;line-height:1.2}
 .cal-cell.sun .cal-num{color:#c62828}.cal-cell.sat .cal-num{color:#2a75bb}
-.cal-ev{display:block;font-size:9px;line-height:1.25;font-weight:700;color:#fff;border-radius:4px;padding:1px 3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-more{font-size:9px;color:#5b7a99;font-weight:700}
+.cal-ev{display:block;font-size:8.5px;line-height:1.3;font-weight:700;color:#fff;border-radius:4px;padding:0 3px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-more{font-size:9px;color:#6b7280;font-weight:700}
 .cat-event{background:#2a75bb}.cat-raid{background:#7b4bc4}.cat-hour{background:#e07b00}.cat-showcase{background:#2e9e57}.cat-gbl{background:#d14d8f}.cat-other{background:#7a8a99}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .cal-legend span{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px}
@@ -147,7 +155,7 @@ footer{padding:18px 16px;font-size:12px;color:#6b7280;line-height:1.7;max-width:
 <footer>
   情報源：<a href="https://minpoke.net/">みんポケ</a>／<a href="https://9db.jp/pokemongo/data/4351">みんポケ開催イベント一覧・カレンダー</a>／<a href="https://pokemongo.com/ja/news">Pokémon GO 公式ニュース</a>（見出し・日付・リンクのみ表示、本文は転載していません）<br>
   Pokémon GOはNiantic／Scopely、ポケモンは任天堂・クリーチャーズ・ゲームフリークの商標です。本ページは非公式です。
-  <p id="version">バージョン v12-31e</p>
+  <p id="version">バージョン v12-31f</p>
 </footer>
   </div>
   <div id="col-right">
@@ -333,10 +341,10 @@ function renderCalendar() {
     var cls = 'cal-cell' + (p.m !== m ? ' other' : '') + (day === today0 ? ' today' : '')
       + (day === calState.selected ? ' selected' : '') + (p.dow === 0 ? ' sun' : p.dow === 6 ? ' sat' : '');
     html += '<button class="' + cls + '" data-day="' + day + '"><span class="cal-num">' + p.d + '</span>'
-      + evs.slice(0, 2).map(function (e) {
+      + evs.slice(0, 1).map(function (e) {
           return '<span class="cal-ev cat-' + e.category + '">' + esc(e.title) + '</span>';
         }).join('')
-      + (evs.length > 2 ? '<span class="cal-more">+' + (evs.length - 2) + '件</span>' : '')
+      + (evs.length > 1 ? '<span class="cal-more">+' + (evs.length - 1) + '件</span>' : '')
       + '</button>';
   }
   document.getElementById('cal-grid').innerHTML = html;
@@ -506,6 +514,7 @@ function applyLayout() {
   document.getElementById('tab-today').classList.toggle('active', currentTab === 'today');
   document.getElementById('tab-later').classList.toggle('active', currentTab === 'later');
   document.getElementById('tab-calendar').classList.toggle('active', !tablet && currentTab === 'calendar');
+  document.body.classList.toggle('cal-mode', !tablet && currentTab === 'calendar');
 }
 function showTab(which) {
   currentTab = which;
